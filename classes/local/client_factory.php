@@ -24,6 +24,7 @@
  */
 
 namespace local_aws\local;
+
 use Aws\AwsClient;
 
 /**
