@@ -31,16 +31,18 @@ use Aws\DynamoDb\DynamoDbClient;
  * @phpstan-method \Aws\Result getShardIterator(array{
  *     StreamArn?: string,
  *     ShardId?: string,
- *     ShardIteratorType?: 'AFTER_SEQUENCE_NUMBER'|'AT_SEQUENCE_NUMBER'|'LATEST'|'TRIM_HORIZON',
+ *     ShardIteratorType?: 'AFTER_SEQUENCE_NUMBER'|'AT_SEQUENCE_NUMBER'|'AT_TIMESTAMP'|'LATEST'|'TRIM_HORIZON',
  *     SequenceNumber?: string,
+ *     Timestamp?: int|string|\DateTimeInterface,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise getShardIteratorAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getShardIteratorAsync(array{
  *     StreamArn?: string,
  *     ShardId?: string,
- *     ShardIteratorType?: 'AFTER_SEQUENCE_NUMBER'|'AT_SEQUENCE_NUMBER'|'LATEST'|'TRIM_HORIZON',
+ *     ShardIteratorType?: 'AFTER_SEQUENCE_NUMBER'|'AT_SEQUENCE_NUMBER'|'AT_TIMESTAMP'|'LATEST'|'TRIM_HORIZON',
  *     SequenceNumber?: string,
+ *     Timestamp?: int|string|\DateTimeInterface,
  *     ...,
  * } $args = [])
  * @method \Aws\Result listStreams(array $args = [])
@@ -53,7 +55,7 @@ class DynamoDbStreamsClient extends AwsClient
     public static function getArguments()
     {
         $args = parent::getArguments();
-        $args['retries']['default'] = 11;
+        $args['retries']['default'] = [DynamoDbClient::class, '_defaultRetries'];
         $args['retries']['fn'] = [DynamoDbClient::class, '_applyRetryConfig'];
 
         return $args;

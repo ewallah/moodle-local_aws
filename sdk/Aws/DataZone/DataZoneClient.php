@@ -71,7 +71,8 @@ use Aws\AwsClient;
  *         user?: array{userIdentifier?: string, allUsersGrantFilter?: array, ...},
  *         group?: array{groupIdentifier?: string, ...},
  *         project?: array{
- *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD',
+ *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD'|'USER_CREATED_DESIGNATION',
+ *             userCreatedDesignationId?: string,
  *             projectIdentifier?: string,
  *             projectGrantFilter?: array,
  *             ...,
@@ -109,7 +110,8 @@ use Aws\AwsClient;
  *         user?: array{userIdentifier?: string, allUsersGrantFilter?: array, ...},
  *         group?: array{groupIdentifier?: string, ...},
  *         project?: array{
- *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD',
+ *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD'|'USER_CREATED_DESIGNATION',
+ *             userCreatedDesignationId?: string,
  *             projectIdentifier?: string,
  *             projectGrantFilter?: array,
  *             ...,
@@ -589,6 +591,24 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createDesignation(array $args = [])
+ * @phpstan-method \Aws\Result createDesignation(array{
+ *     domainIdentifier?: string,
+ *     name?: string,
+ *     description?: string,
+ *     policy?: string,
+ *     deletionProtection?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createDesignationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createDesignationAsync(array{
+ *     domainIdentifier?: string,
+ *     name?: string,
+ *     description?: string,
+ *     policy?: string,
+ *     deletionProtection?: bool,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createDomain(array $args = [])
  * @phpstan-method \Aws\Result createDomain(array{
  *     name?: string,
@@ -884,6 +904,7 @@ use Aws\AwsClient;
  *     projectProfileId?: string,
  *     userParameters?: list<array{
  *         environmentId?: string,
+ *         environmentBlueprintId?: string,
  *         environmentResolvedAccount?: array,
  *         environmentConfigurationName?: string,
  *         environmentParameters?: list<array>,
@@ -893,7 +914,8 @@ use Aws\AwsClient;
  *     projectExecutionRole?: string,
  *     membershipAssignments?: list<array{
  *         member?: array,
- *         designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER',
+ *         designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER'|'USER_CREATED_DESIGNATION',
+ *         userCreatedDesignationId?: string,
  *         ...,
  *     }>,
  *     ...,
@@ -909,6 +931,7 @@ use Aws\AwsClient;
  *     projectProfileId?: string,
  *     userParameters?: list<array{
  *         environmentId?: string,
+ *         environmentBlueprintId?: string,
  *         environmentResolvedAccount?: array,
  *         environmentConfigurationName?: string,
  *         environmentParameters?: list<array>,
@@ -918,7 +941,8 @@ use Aws\AwsClient;
  *     projectExecutionRole?: string,
  *     membershipAssignments?: list<array{
  *         member?: array,
- *         designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER',
+ *         designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER'|'USER_CREATED_DESIGNATION',
+ *         userCreatedDesignationId?: string,
  *         ...,
  *     }>,
  *     ...,
@@ -928,7 +952,8 @@ use Aws\AwsClient;
  *     domainIdentifier?: string,
  *     projectIdentifier?: string,
  *     member?: array{userIdentifier?: string, groupIdentifier?: string, ...},
- *     designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER',
+ *     designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER'|'USER_CREATED_DESIGNATION',
+ *     userCreatedDesignationId?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createProjectMembershipAsync(array $args = [])
@@ -936,7 +961,8 @@ use Aws\AwsClient;
  *     domainIdentifier?: string,
  *     projectIdentifier?: string,
  *     member?: array{userIdentifier?: string, groupIdentifier?: string, ...},
- *     designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER',
+ *     designation?: 'PROJECT_CATALOG_CONSUMER'|'PROJECT_CATALOG_STEWARD'|'PROJECT_CATALOG_VIEWER'|'PROJECT_CONTRIBUTOR'|'PROJECT_OWNER'|'USER_CREATED_DESIGNATION',
+ *     userCreatedDesignationId?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createProjectProfile(array $args = [])
@@ -1039,6 +1065,14 @@ use Aws\AwsClient;
  *     grantedEntity?: array{listing?: array{identifier?: string, revision?: string, ...}, ...},
  *     assetTargetNames?: list<array{assetId?: string, targetName?: string, ...}>,
  *     clientToken?: string,
+ *     subscribedPrincipal?: array{
+ *         project?: array{identifier?: string, ...},
+ *         user?: array{identifier?: string, ...},
+ *         group?: array{identifier?: string, ...},
+ *         iam?: array{identifier?: string, ...},
+ *         ...,
+ *     },
+ *     subscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createSubscriptionGrantAsync(array $args = [])
@@ -1049,6 +1083,14 @@ use Aws\AwsClient;
  *     grantedEntity?: array{listing?: array{identifier?: string, revision?: string, ...}, ...},
  *     assetTargetNames?: list<array{assetId?: string, targetName?: string, ...}>,
  *     clientToken?: string,
+ *     subscribedPrincipal?: array{
+ *         project?: array{identifier?: string, ...},
+ *         user?: array{identifier?: string, ...},
+ *         group?: array{identifier?: string, ...},
+ *         iam?: array{identifier?: string, ...},
+ *         ...,
+ *     },
+ *     subscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createSubscriptionRequest(array $args = [])
@@ -1061,6 +1103,7 @@ use Aws\AwsClient;
  *     metadataForms?: list<array{formName?: string, typeIdentifier?: string, typeRevision?: string, content?: string, ...}>,
  *     assetPermissions?: list<array{assetId?: string, permissions?: array, ...}>,
  *     assetScopes?: list<array{assetId?: string, filterIds?: list<string>, ...}>,
+ *     defaultSubscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createSubscriptionRequestAsync(array $args = [])
@@ -1073,6 +1116,7 @@ use Aws\AwsClient;
  *     metadataForms?: list<array{formName?: string, typeIdentifier?: string, typeRevision?: string, content?: string, ...}>,
  *     assetPermissions?: list<array{assetId?: string, permissions?: array, ...}>,
  *     assetScopes?: list<array{assetId?: string, filterIds?: list<string>, ...}>,
+ *     defaultSubscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createSubscriptionTarget(array $args = [])
@@ -1167,6 +1211,10 @@ use Aws\AwsClient;
  *     retainPermissionsOnRevokeFailure?: bool,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result deleteDesignation(array $args = [])
+ * @phpstan-method \Aws\Result deleteDesignation(array{domainIdentifier?: string, identifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteDesignationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteDesignationAsync(array{domainIdentifier?: string, identifier?: string, ...} $args = [])
  * @method \Aws\Result deleteDomain(array $args = [])
  * @phpstan-method \Aws\Result deleteDomain(array{identifier?: string, clientToken?: string, skipDeletionCheck?: bool, cascadeDelete?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteDomainAsync(array $args = [])
@@ -1331,6 +1379,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getDataSourceRun(array{domainIdentifier?: string, identifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDataSourceRunAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getDataSourceRunAsync(array{domainIdentifier?: string, identifier?: string, ...} $args = [])
+ * @method \Aws\Result getDesignation(array $args = [])
+ * @phpstan-method \Aws\Result getDesignation(array{domainIdentifier?: string, identifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getDesignationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getDesignationAsync(array{domainIdentifier?: string, identifier?: string, ...} $args = [])
  * @method \Aws\Result getDomain(array $args = [])
  * @phpstan-method \Aws\Result getDomain(array{identifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDomainAsync(array $args = [])
@@ -1531,7 +1583,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     environmentIdentifier?: string,
  *     projectIdentifier?: string,
- *     type?: 'AMAZON_Q'|'ATHENA'|'BIGQUERY'|'DATABRICKS'|'DOCUMENTDB'|'DYNAMODB'|'GIT'|'HYPERPOD'|'IAM'|'MLFLOW'|'MYSQL'|'OPENSEARCH'|'ORACLE'|'POSTGRESQL'|'REDSHIFT'|'S3'|'SAPHANA'|'SNOWFLAKE'|'SPARK'|'SQLSERVER'|'TERADATA'|'VERTICA'|'VPC'|'WORKFLOWS_MWAA',
+ *     type?: 'AMAZON_Q'|'ATHENA'|'BIGQUERY'|'DATABRICKS'|'DATABRICKSICEBERGRESTCATALOG'|'DOCUMENTDB'|'DYNAMODB'|'GIT'|'HYPERPOD'|'IAM'|'ICEBERGRESTCATALOG'|'MLFLOW'|'MYSQL'|'OPENSEARCH'|'ORACLE'|'POSTGRESQL'|'REDSHIFT'|'S3'|'SAPHANA'|'SNOWFLAKE'|'SNOWFLAKEICEBERGRESTCATALOG'|'SPARK'|'SQLSERVER'|'TERADATA'|'VERTICA'|'VPC'|'WORKDAYICEBERGRESTCATALOG'|'WORKDAYLDQ'|'WORKFLOWS_MWAA',
  *     scope?: 'DOMAIN'|'PROJECT',
  *     ...,
  * } $args = [])
@@ -1545,7 +1597,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     environmentIdentifier?: string,
  *     projectIdentifier?: string,
- *     type?: 'AMAZON_Q'|'ATHENA'|'BIGQUERY'|'DATABRICKS'|'DOCUMENTDB'|'DYNAMODB'|'GIT'|'HYPERPOD'|'IAM'|'MLFLOW'|'MYSQL'|'OPENSEARCH'|'ORACLE'|'POSTGRESQL'|'REDSHIFT'|'S3'|'SAPHANA'|'SNOWFLAKE'|'SPARK'|'SQLSERVER'|'TERADATA'|'VERTICA'|'VPC'|'WORKFLOWS_MWAA',
+ *     type?: 'AMAZON_Q'|'ATHENA'|'BIGQUERY'|'DATABRICKS'|'DATABRICKSICEBERGRESTCATALOG'|'DOCUMENTDB'|'DYNAMODB'|'GIT'|'HYPERPOD'|'IAM'|'ICEBERGRESTCATALOG'|'MLFLOW'|'MYSQL'|'OPENSEARCH'|'ORACLE'|'POSTGRESQL'|'REDSHIFT'|'S3'|'SAPHANA'|'SNOWFLAKE'|'SNOWFLAKEICEBERGRESTCATALOG'|'SPARK'|'SQLSERVER'|'TERADATA'|'VERTICA'|'VPC'|'WORKDAYICEBERGRESTCATALOG'|'WORKDAYLDQ'|'WORKFLOWS_MWAA',
  *     scope?: 'DOMAIN'|'PROJECT',
  *     ...,
  * } $args = [])
@@ -1615,6 +1667,10 @@ use Aws\AwsClient;
  *     maxResults?: int,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listDesignations(array $args = [])
+ * @phpstan-method \Aws\Result listDesignations(array{domainIdentifier?: string, nextToken?: string, maxResults?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listDesignationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listDesignationsAsync(array{domainIdentifier?: string, nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \Aws\Result listDomainUnitsForParent(array $args = [])
  * @phpstan-method \Aws\Result listDomainUnitsForParent(array{
  *     domainIdentifier?: string,
@@ -2010,6 +2066,7 @@ use Aws\AwsClient;
  *     owningIamPrincipalArn?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2027,6 +2084,7 @@ use Aws\AwsClient;
  *     owningIamPrincipalArn?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2043,6 +2101,7 @@ use Aws\AwsClient;
  *     approverProjectId?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2059,6 +2118,7 @@ use Aws\AwsClient;
  *     approverProjectId?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2096,6 +2156,7 @@ use Aws\AwsClient;
  *     owningUserId?: string,
  *     owningGroupId?: string,
  *     approverProjectId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2113,6 +2174,7 @@ use Aws\AwsClient;
  *     owningUserId?: string,
  *     owningGroupId?: string,
  *     approverProjectId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2309,7 +2371,8 @@ use Aws\AwsClient;
  *         user?: array{userIdentifier?: string, allUsersGrantFilter?: array, ...},
  *         group?: array{groupIdentifier?: string, ...},
  *         project?: array{
- *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD',
+ *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD'|'USER_CREATED_DESIGNATION',
+ *             userCreatedDesignationId?: string,
  *             projectIdentifier?: string,
  *             projectGrantFilter?: array,
  *             ...,
@@ -2331,7 +2394,8 @@ use Aws\AwsClient;
  *         user?: array{userIdentifier?: string, allUsersGrantFilter?: array, ...},
  *         group?: array{groupIdentifier?: string, ...},
  *         project?: array{
- *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD',
+ *             projectDesignation?: 'CONTRIBUTOR'|'OWNER'|'PROJECT_CATALOG_STEWARD'|'USER_CREATED_DESIGNATION',
+ *             userCreatedDesignationId?: string,
  *             projectIdentifier?: string,
  *             projectGrantFilter?: array,
  *             ...,
@@ -2747,6 +2811,22 @@ use Aws\AwsClient;
  *     },
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateAssetOwner(array $args = [])
+ * @phpstan-method \Aws\Result updateAssetOwner(array{
+ *     domainIdentifier?: string,
+ *     identifier?: string,
+ *     targetProjectIdentifier?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAssetOwnerAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAssetOwnerAsync(array{
+ *     domainIdentifier?: string,
+ *     identifier?: string,
+ *     targetProjectIdentifier?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateConnection(array $args = [])
  * @phpstan-method \Aws\Result updateConnection(array{
  *     configurations?: list<array{classification?: string, properties?: array<string, string>, ...}>,
@@ -2901,6 +2981,26 @@ use Aws\AwsClient;
  *     },
  *     recommendation?: array{enableBusinessNameGeneration?: bool, ...},
  *     retainPermissionsOnRevokeFailure?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateDesignation(array $args = [])
+ * @phpstan-method \Aws\Result updateDesignation(array{
+ *     domainIdentifier?: string,
+ *     identifier?: string,
+ *     name?: string,
+ *     description?: string,
+ *     policy?: string,
+ *     deletionProtection?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateDesignationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateDesignationAsync(array{
+ *     domainIdentifier?: string,
+ *     identifier?: string,
+ *     name?: string,
+ *     description?: string,
+ *     policy?: string,
+ *     deletionProtection?: bool,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateDomain(array $args = [])
@@ -3135,12 +3235,14 @@ use Aws\AwsClient;
  *     },
  *     userParameters?: list<array{
  *         environmentId?: string,
+ *         environmentBlueprintId?: string,
  *         environmentResolvedAccount?: array,
  *         environmentConfigurationName?: string,
  *         environmentParameters?: list<array>,
  *         ...,
  *     }>,
  *     projectProfileVersion?: string,
+ *     projectProfileAction?: 'DISASSOCIATE',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateProjectAsync(array $args = [])
@@ -3159,12 +3261,14 @@ use Aws\AwsClient;
  *     },
  *     userParameters?: list<array{
  *         environmentId?: string,
+ *         environmentBlueprintId?: string,
  *         environmentResolvedAccount?: array,
  *         environmentConfigurationName?: string,
  *         environmentParameters?: list<array>,
  *         ...,
  *     }>,
  *     projectProfileVersion?: string,
+ *     projectProfileAction?: 'DISASSOCIATE',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateProjectProfile(array $args = [])

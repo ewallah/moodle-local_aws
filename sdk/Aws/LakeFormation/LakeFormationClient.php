@@ -9,6 +9,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result addLFTagsToResource(array{
  *     CatalogId?: string,
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -31,6 +32,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     LFTags?: list<array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...}>,
@@ -40,6 +43,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise addLFTagsToResourceAsync(array{
  *     CatalogId?: string,
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -62,15 +66,159 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     LFTags?: list<array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result analyzeAccess(array $args = [])
+ * @phpstan-method \Aws\Result analyzeAccess(array{
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Groups?: list<string>,
+ *     ContextAttributes?: list<array{Key?: string, Value?: string, ProviderType?: 'IAM'|'IDP', ...}>,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise analyzeAccessAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise analyzeAccessAsync(array{
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Groups?: list<string>,
+ *     ContextAttributes?: list<array{Key?: string, Value?: string, ProviderType?: 'IAM'|'IDP', ...}>,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result assumeDecoratedRoleWithSAML(array $args = [])
  * @phpstan-method \Aws\Result assumeDecoratedRoleWithSAML(array{SAMLAssertion?: string, RoleArn?: string, PrincipalArn?: string, DurationSeconds?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise assumeDecoratedRoleWithSAMLAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise assumeDecoratedRoleWithSAMLAsync(array{SAMLAssertion?: string, RoleArn?: string, PrincipalArn?: string, DurationSeconds?: int, ...} $args = [])
+ * @method \Aws\Result attachRLSPolicy(array $args = [])
+ * @phpstan-method \Aws\Result attachRLSPolicy(array{
+ *     Name?: string,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Condition?: array{Expression?: string, ...},
+ *     SetDefault?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise attachRLSPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise attachRLSPolicyAsync(array{
+ *     Name?: string,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Condition?: array{Expression?: string, ...},
+ *     SetDefault?: bool,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result batchGrantPermissions(array $args = [])
  * @phpstan-method \Aws\Result batchGrantPermissions(array{
  *     CatalogId?: string,
@@ -78,9 +226,9 @@ use Aws\AwsClient;
  *         Id?: string,
  *         Principal?: array,
  *         Resource?: array,
- *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         Condition?: array,
- *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         ...,
  *     }>,
  *     ...,
@@ -92,9 +240,9 @@ use Aws\AwsClient;
  *         Id?: string,
  *         Principal?: array,
  *         Resource?: array,
- *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         Condition?: array,
- *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         ...,
  *     }>,
  *     ...,
@@ -106,9 +254,9 @@ use Aws\AwsClient;
  *         Id?: string,
  *         Principal?: array,
  *         Resource?: array,
- *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         Condition?: array,
- *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         ...,
  *     }>,
  *     ...,
@@ -120,9 +268,9 @@ use Aws\AwsClient;
  *         Id?: string,
  *         Principal?: array,
  *         Resource?: array,
- *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         Condition?: array,
- *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *         PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *         ...,
  *     }>,
  *     ...,
@@ -207,6 +355,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createLakeFormationOptIn(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -229,6 +378,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     Condition?: array{Expression?: string, ...},
@@ -238,6 +389,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createLakeFormationOptInAsync(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -260,9 +412,25 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     Condition?: array{Expression?: string, ...},
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createRLSPolicy(array $args = [])
+ * @phpstan-method \Aws\Result createRLSPolicy(array{
+ *     Name?: string,
+ *     AttachmentColumns?: list<array{Name?: string, Type?: string, ...}>,
+ *     FilterExpression?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createRLSPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createRLSPolicyAsync(array{
+ *     Name?: string,
+ *     AttachmentColumns?: list<array{Name?: string, Type?: string, ...}>,
+ *     FilterExpression?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result deleteDataCellsFilter(array $args = [])
@@ -285,6 +453,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteLakeFormationOptIn(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -307,6 +476,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     Condition?: array{Expression?: string, ...},
@@ -316,6 +487,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteLakeFormationOptInAsync(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -338,6 +510,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     Condition?: array{Expression?: string, ...},
@@ -361,6 +535,10 @@ use Aws\AwsClient;
  *     Objects?: list<array{Uri?: string, ETag?: string, ...}>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result deleteRLSPolicy(array $args = [])
+ * @phpstan-method \Aws\Result deleteRLSPolicy(array{Name?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteRLSPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteRLSPolicyAsync(array{Name?: string, ...} $args = [])
  * @method \Aws\Result deregisterResource(array $args = [])
  * @phpstan-method \Aws\Result deregisterResource(array{ResourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deregisterResourceAsync(array $args = [])
@@ -377,6 +555,78 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeTransaction(array{TransactionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeTransactionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeTransactionAsync(array{TransactionId?: string, ...} $args = [])
+ * @method \Aws\Result detachRLSPolicy(array $args = [])
+ * @phpstan-method \Aws\Result detachRLSPolicy(array{
+ *     Name?: string,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Condition?: array{Expression?: string, ...},
+ *     RemoveDefault?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise detachRLSPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise detachRLSPolicyAsync(array{
+ *     Name?: string,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Condition?: array{Expression?: string, ...},
+ *     RemoveDefault?: bool,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result extendTransaction(array $args = [])
  * @phpstan-method \Aws\Result extendTransaction(array{TransactionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise extendTransactionAsync(array $args = [])
@@ -397,6 +647,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getEffectivePermissionsForPath(array{CatalogId?: string, ResourceArn?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getEffectivePermissionsForPathAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getEffectivePermissionsForPathAsync(array{CatalogId?: string, ResourceArn?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
+ * @method \Aws\Result getGlueFunctionSessionContext(array $args = [])
+ * @phpstan-method \Aws\Result getGlueFunctionSessionContext(array{UserDefinedFunctionArns?: list<string>, DurationSeconds?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getGlueFunctionSessionContextAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getGlueFunctionSessionContextAsync(array{UserDefinedFunctionArns?: list<string>, DurationSeconds?: int, ...} $args = [])
  * @method \Aws\Result getLFTag(array $args = [])
  * @phpstan-method \Aws\Result getLFTag(array{CatalogId?: string, TagKey?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getLFTagAsync(array $args = [])
@@ -413,10 +667,15 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getQueryStatistics(array{QueryId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getQueryStatisticsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getQueryStatisticsAsync(array{QueryId?: string, ...} $args = [])
+ * @method \Aws\Result getRLSPolicy(array $args = [])
+ * @phpstan-method \Aws\Result getRLSPolicy(array{Name?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getRLSPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getRLSPolicyAsync(array{Name?: string, ...} $args = [])
  * @method \Aws\Result getResourceLFTags(array $args = [])
  * @phpstan-method \Aws\Result getResourceLFTags(array{
  *     CatalogId?: string,
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -439,6 +698,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     ShowAssignedLFTags?: bool,
@@ -448,6 +709,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise getResourceLFTagsAsync(array{
  *     CatalogId?: string,
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -470,6 +732,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     ShowAssignedLFTags?: bool,
@@ -515,11 +779,15 @@ use Aws\AwsClient;
  *     CredentialsScope?: 'READ'|'READWRITE',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result getTemporaryGlueFunctionCredentials(array $args = [])
+ * @phpstan-method \Aws\Result getTemporaryGlueFunctionCredentials(array{UserDefinedFunctionArn?: string, AuditContext?: array{AdditionalAuditContext?: string, ...}, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getTemporaryGlueFunctionCredentialsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getTemporaryGlueFunctionCredentialsAsync(array{UserDefinedFunctionArn?: string, AuditContext?: array{AdditionalAuditContext?: string, ...}, ...} $args = [])
  * @method \Aws\Result getTemporaryGluePartitionCredentials(array $args = [])
  * @phpstan-method \Aws\Result getTemporaryGluePartitionCredentials(array{
  *     TableArn?: string,
  *     Partition?: array{Values?: list<string>, ...},
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     DurationSeconds?: int,
  *     AuditContext?: array{AdditionalAuditContext?: string, ...},
  *     SupportedPermissionTypes?: list<'CELL_FILTER_PERMISSION'|'COLUMN_PERMISSION'|'NESTED_CELL_PERMISSION'|'NESTED_PERMISSION'>,
@@ -529,7 +797,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise getTemporaryGluePartitionCredentialsAsync(array{
  *     TableArn?: string,
  *     Partition?: array{Values?: list<string>, ...},
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     DurationSeconds?: int,
  *     AuditContext?: array{AdditionalAuditContext?: string, ...},
  *     SupportedPermissionTypes?: list<'CELL_FILTER_PERMISSION'|'COLUMN_PERMISSION'|'NESTED_CELL_PERMISSION'|'NESTED_PERMISSION'>,
@@ -538,7 +806,7 @@ use Aws\AwsClient;
  * @method \Aws\Result getTemporaryGlueTableCredentials(array $args = [])
  * @phpstan-method \Aws\Result getTemporaryGlueTableCredentials(array{
  *     TableArn?: string,
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     DurationSeconds?: int,
  *     AuditContext?: array{AdditionalAuditContext?: string, ...},
  *     SupportedPermissionTypes?: list<'CELL_FILTER_PERMISSION'|'COLUMN_PERMISSION'|'NESTED_CELL_PERMISSION'|'NESTED_PERMISSION'>,
@@ -556,7 +824,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise getTemporaryGlueTableCredentialsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getTemporaryGlueTableCredentialsAsync(array{
  *     TableArn?: string,
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     DurationSeconds?: int,
  *     AuditContext?: array{AdditionalAuditContext?: string, ...},
  *     SupportedPermissionTypes?: list<'CELL_FILTER_PERMISSION'|'COLUMN_PERMISSION'|'NESTED_CELL_PERMISSION'|'NESTED_PERMISSION'>,
@@ -584,6 +852,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -606,11 +875,13 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     Condition?: array{Expression?: string, ...},
- *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise grantPermissionsAsync(array $args = [])
@@ -618,6 +889,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -640,11 +912,13 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     Condition?: array{Expression?: string, ...},
- *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result listDataCellsFilter(array $args = [])
@@ -673,6 +947,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listLakeFormationOptIns(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -695,6 +970,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     MaxResults?: int,
@@ -705,6 +982,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listLakeFormationOptInsAsync(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -727,6 +1005,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     MaxResults?: int,
@@ -737,8 +1017,9 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listPermissions(array{
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
- *     ResourceType?: 'CATALOG'|'DATABASE'|'DATA_LOCATION'|'LF_NAMED_TAG_EXPRESSION'|'LF_TAG'|'LF_TAG_POLICY'|'LF_TAG_POLICY_DATABASE'|'LF_TAG_POLICY_TABLE'|'TABLE',
+ *     ResourceType?: 'ANY_RESOURCE'|'CATALOG'|'DATABASE'|'DATA_LOCATION'|'LF_NAMED_TAG_EXPRESSION'|'LF_TAG'|'LF_TAG_POLICY'|'LF_TAG_POLICY_DATABASE'|'LF_TAG_POLICY_TABLE'|'TABLE'|'USER_DEFINED_FUNCTION',
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -761,6 +1042,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     NextToken?: string,
@@ -772,8 +1055,9 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listPermissionsAsync(array{
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
- *     ResourceType?: 'CATALOG'|'DATABASE'|'DATA_LOCATION'|'LF_NAMED_TAG_EXPRESSION'|'LF_TAG'|'LF_TAG_POLICY'|'LF_TAG_POLICY_DATABASE'|'LF_TAG_POLICY_TABLE'|'TABLE',
+ *     ResourceType?: 'ANY_RESOURCE'|'CATALOG'|'DATABASE'|'DATA_LOCATION'|'LF_NAMED_TAG_EXPRESSION'|'LF_TAG'|'LF_TAG_POLICY'|'LF_TAG_POLICY_DATABASE'|'LF_TAG_POLICY_TABLE'|'TABLE'|'USER_DEFINED_FUNCTION',
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -796,11 +1080,89 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     NextToken?: string,
  *     MaxResults?: int,
  *     IncludeRelated?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listRLSPolicies(array $args = [])
+ * @phpstan-method \Aws\Result listRLSPolicies(array{MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listRLSPoliciesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listRLSPoliciesAsync(array{MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listRLSPolicyAttachments(array $args = [])
+ * @phpstan-method \Aws\Result listRLSPolicyAttachments(array{
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     PolicyName?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listRLSPolicyAttachmentsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listRLSPolicyAttachmentsAsync(array{
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     PolicyName?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result listResources(array $args = [])
@@ -877,6 +1239,7 @@ use Aws\AwsClient;
  *         AllowFullTableExternalDataAccess?: bool,
  *         ExternalDataFilteringAllowList?: list<array>,
  *         AuthorizedSessionTagValueList?: list<string>,
+ *         IdpSettings?: array{Scope?: list<array>, UseIAMRoleGrants?: bool, ...},
  *         ...,
  *     },
  *     ...,
@@ -895,6 +1258,7 @@ use Aws\AwsClient;
  *         AllowFullTableExternalDataAccess?: bool,
  *         ExternalDataFilteringAllowList?: list<array>,
  *         AuthorizedSessionTagValueList?: list<string>,
+ *         IdpSettings?: array{Scope?: list<array>, UseIAMRoleGrants?: bool, ...},
  *         ...,
  *     },
  *     ...,
@@ -925,6 +1289,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result removeLFTagsFromResource(array{
  *     CatalogId?: string,
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -947,6 +1312,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     LFTags?: list<array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...}>,
@@ -956,6 +1323,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise removeLFTagsFromResourceAsync(array{
  *     CatalogId?: string,
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -978,6 +1346,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
  *     LFTags?: list<array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...}>,
@@ -988,6 +1358,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1010,11 +1381,13 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     Condition?: array{Expression?: string, ...},
- *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise revokePermissionsAsync(array $args = [])
@@ -1022,6 +1395,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1044,11 +1418,13 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
  *         ...,
  *     },
- *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     Permissions?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     Condition?: array{Expression?: string, ...},
- *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
+ *     PermissionsWithGrantOption?: list<'ALL'|'ALTER'|'ASSOCIATE'|'CREATE_CATALOG'|'CREATE_DATABASE'|'CREATE_LF_TAG'|'CREATE_LF_TAG_EXPRESSION'|'CREATE_TABLE'|'DATA_LOCATION_ACCESS'|'DELETE'|'DESCRIBE'|'DROP'|'EXECUTE'|'GRANT_WITH_LF_TAG_EXPRESSION'|'INSERT'|'SELECT'|'SUPER_USER'>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result searchDatabasesByLFTags(array $args = [])
@@ -1193,6 +1569,10 @@ use Aws\AwsClient;
  *     ExternalFiltering?: array{Status?: 'DISABLED'|'ENABLED', AuthorizedTargets?: list<string>, ...},
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateRLSPolicy(array $args = [])
+ * @phpstan-method \Aws\Result updateRLSPolicy(array{Name?: string, FilterExpression?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateRLSPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateRLSPolicyAsync(array{Name?: string, FilterExpression?: string, ...} $args = [])
  * @method \Aws\Result updateResource(array $args = [])
  * @phpstan-method \Aws\Result updateResource(array{
  *     RoleArn?: string,

@@ -413,7 +413,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createAttachedFile(array{
  *     ClientToken?: string,
  *     InstanceId?: string,
- *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICE_RECORDING',
+ *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED'|'VOICE_RECORDING',
  *     FileSourceUri?: string,
  *     AssociatedResourceArn?: string,
  *     Tags?: array<string, string>,
@@ -423,7 +423,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createAttachedFileAsync(array{
  *     ClientToken?: string,
  *     InstanceId?: string,
- *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICE_RECORDING',
+ *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED'|'VOICE_RECORDING',
  *     FileSourceUri?: string,
  *     AssociatedResourceArn?: string,
  *     Tags?: array<string, string>,
@@ -465,8 +465,8 @@ use Aws\AwsClient;
  *     Attributes?: array<string, string>,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -497,8 +497,8 @@ use Aws\AwsClient;
  *     Attributes?: array<string, string>,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -541,6 +541,24 @@ use Aws\AwsClient;
  *     Content?: string,
  *     Status?: 'PUBLISHED'|'SAVED',
  *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createContactFlowAlias(array $args = [])
+ * @phpstan-method \Aws\Result createContactFlowAlias(array{
+ *     InstanceId?: string,
+ *     Description?: string,
+ *     ContactFlowId?: string,
+ *     ContactFlowVersion?: int,
+ *     AliasName?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createContactFlowAliasAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createContactFlowAliasAsync(array{
+ *     InstanceId?: string,
+ *     Description?: string,
+ *     ContactFlowId?: string,
+ *     ContactFlowVersion?: int,
+ *     AliasName?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createContactFlowModule(array $args = [])
@@ -730,8 +748,15 @@ use Aws\AwsClient;
  *     AsDraft?: bool,
  *     Tags?: array<string, string>,
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
- *     LanguageConfiguration?: array{FormLanguage?: 'de-DE'|'en-US'|'es-ES'|'fr-FR'|'it-IT'|'ja-JP'|'ko-KR'|'ms-MY'|'pt-BR'|'zh-CN', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
+ *     LanguageConfiguration?: array{
+ *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
+ *         ...,
+ *     },
  *     AIVersion?: string,
  *     ...,
  * } $args = [])
@@ -752,8 +777,15 @@ use Aws\AwsClient;
  *     AsDraft?: bool,
  *     Tags?: array<string, string>,
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
- *     LanguageConfiguration?: array{FormLanguage?: 'de-DE'|'en-US'|'es-ES'|'fr-FR'|'it-IT'|'ja-JP'|'ko-KR'|'ms-MY'|'pt-BR'|'zh-CN', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
+ *     LanguageConfiguration?: array{
+ *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
+ *         ...,
+ *     },
  *     AIVersion?: string,
  *     ...,
  * } $args = [])
@@ -1180,13 +1212,13 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     Name?: string,
  *     TriggerEventSource?: array{
- *         EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *         EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *         IntegrationAssociationId?: string,
  *         ...,
  *     },
  *     Function?: string,
  *     Actions?: list<array{
- *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
+ *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_EMAILS'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
  *         TaskAction?: array,
  *         EventBridgeAction?: array,
  *         AssignContactCategoryAction?: array,
@@ -1195,6 +1227,7 @@ use Aws\AwsClient;
  *         UpdateCaseAction?: array,
  *         AssignSlaAction?: array,
  *         EndAssociatedTasksAction?: array,
+ *         EndAssociatedEmailsAction?: array,
  *         SubmitAutoEvaluationAction?: array,
  *         ExtractInformationAction?: array,
  *         SendInAppNotificationAction?: array,
@@ -1211,13 +1244,13 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     Name?: string,
  *     TriggerEventSource?: array{
- *         EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *         EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *         IntegrationAssociationId?: string,
  *         ...,
  *     },
  *     Function?: string,
  *     Actions?: list<array{
- *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
+ *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_EMAILS'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
  *         TaskAction?: array,
  *         EventBridgeAction?: array,
  *         AssignContactCategoryAction?: array,
@@ -1226,6 +1259,7 @@ use Aws\AwsClient;
  *         UpdateCaseAction?: array,
  *         AssignSlaAction?: array,
  *         EndAssociatedTasksAction?: array,
+ *         EndAssociatedEmailsAction?: array,
  *         SubmitAutoEvaluationAction?: array,
  *         ExtractInformationAction?: array,
  *         SendInAppNotificationAction?: array,
@@ -1284,6 +1318,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     ContactFlowId?: string,
  *     SelfAssignFlowId?: string,
+ *     ContactHooks?: array{WrapUpFlowId?: string, ...},
  *     Constraints?: array{RequiredFields?: list<array>, ReadOnlyFields?: list<array>, InvisibleFields?: list<array>, ...},
  *     Defaults?: array{DefaultFieldValues?: list<array>, ...},
  *     Status?: 'ACTIVE'|'INACTIVE',
@@ -1304,6 +1339,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     ContactFlowId?: string,
  *     SelfAssignFlowId?: string,
+ *     ContactHooks?: array{WrapUpFlowId?: string, ...},
  *     Constraints?: array{RequiredFields?: list<array>, ReadOnlyFields?: list<array>, InvisibleFields?: list<array>, ...},
  *     Defaults?: array{DefaultFieldValues?: list<array>, ...},
  *     Status?: 'ACTIVE'|'INACTIVE',
@@ -1325,11 +1361,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Status?: 'PUBLISHED'|'SAVED',
  *     TestCaseId?: string,
  *     Tags?: array<string, string>,
@@ -1345,11 +1411,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Status?: 'PUBLISHED'|'SAVED',
  *     TestCaseId?: string,
  *     Tags?: array<string, string>,
@@ -1573,6 +1669,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deactivateEvaluationForm(array{InstanceId?: string, EvaluationFormId?: string, EvaluationFormVersion?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deactivateEvaluationFormAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deactivateEvaluationFormAsync(array{InstanceId?: string, EvaluationFormId?: string, EvaluationFormVersion?: int, ...} $args = [])
+ * @method \Aws\Result deleteAllEntitySessions(array $args = [])
+ * @phpstan-method \Aws\Result deleteAllEntitySessions(array{InstanceId?: string, EntityId?: string, EntityType?: 'USER', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteAllEntitySessionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteAllEntitySessionsAsync(array{InstanceId?: string, EntityId?: string, EntityType?: 'USER', ...} $args = [])
  * @method \Aws\Result deleteAttachedFile(array $args = [])
  * @phpstan-method \Aws\Result deleteAttachedFile(array{InstanceId?: string, FileId?: string, AssociatedResourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAttachedFileAsync(array $args = [])
@@ -1599,6 +1699,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteContactFlow(array{InstanceId?: string, ContactFlowId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteContactFlowAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteContactFlowAsync(array{InstanceId?: string, ContactFlowId?: string, ...} $args = [])
+ * @method \Aws\Result deleteContactFlowAlias(array $args = [])
+ * @phpstan-method \Aws\Result deleteContactFlowAlias(array{InstanceId?: string, ContactFlowId?: string, AliasId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteContactFlowAliasAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteContactFlowAliasAsync(array{InstanceId?: string, ContactFlowId?: string, AliasId?: string, ...} $args = [])
  * @method \Aws\Result deleteContactFlowModule(array $args = [])
  * @phpstan-method \Aws\Result deleteContactFlowModule(array{InstanceId?: string, ContactFlowModuleId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteContactFlowModuleAsync(array $args = [])
@@ -1777,6 +1881,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeContactFlow(array{InstanceId?: string, ContactFlowId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeContactFlowAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeContactFlowAsync(array{InstanceId?: string, ContactFlowId?: string, ...} $args = [])
+ * @method \Aws\Result describeContactFlowAlias(array $args = [])
+ * @phpstan-method \Aws\Result describeContactFlowAlias(array{InstanceId?: string, ContactFlowId?: string, AliasId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeContactFlowAliasAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeContactFlowAliasAsync(array{InstanceId?: string, ContactFlowId?: string, AliasId?: string, ...} $args = [])
  * @method \Aws\Result describeContactFlowModule(array $args = [])
  * @phpstan-method \Aws\Result describeContactFlowModule(array{InstanceId?: string, ContactFlowModuleId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeContactFlowModuleAsync(array $args = [])
@@ -1820,13 +1928,13 @@ use Aws\AwsClient;
  * @method \Aws\Result describeInstanceAttribute(array $args = [])
  * @phpstan-method \Aws\Result describeInstanceAttribute(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeInstanceAttributeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeInstanceAttributeAsync(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     ...,
  * } $args = [])
  * @method \Aws\Result describeInstanceStorageConfig(array $args = [])
@@ -2092,9 +2200,23 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result getAttachedFile(array $args = [])
- * @phpstan-method \Aws\Result getAttachedFile(array{InstanceId?: string, FileId?: string, UrlExpiryInSeconds?: int, AssociatedResourceArn?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result getAttachedFile(array{
+ *     InstanceId?: string,
+ *     FileId?: string,
+ *     UrlExpiryInSeconds?: int,
+ *     AssociatedResourceArn?: string,
+ *     UrlContentDisposition?: 'ATTACHMENT'|'INLINE',
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise getAttachedFileAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise getAttachedFileAsync(array{InstanceId?: string, FileId?: string, UrlExpiryInSeconds?: int, AssociatedResourceArn?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getAttachedFileAsync(array{
+ *     InstanceId?: string,
+ *     FileId?: string,
+ *     UrlExpiryInSeconds?: int,
+ *     AssociatedResourceArn?: string,
+ *     UrlContentDisposition?: 'ATTACHMENT'|'INLINE',
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result getContactAttributes(array $args = [])
  * @phpstan-method \Aws\Result getContactAttributes(array{InstanceId?: string, InitialContactId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getContactAttributesAsync(array $args = [])
@@ -2419,6 +2541,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listContactEvaluations(array{InstanceId?: string, ContactId?: string, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listContactEvaluationsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listContactEvaluationsAsync(array{InstanceId?: string, ContactId?: string, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listContactFlowAliases(array $args = [])
+ * @phpstan-method \Aws\Result listContactFlowAliases(array{InstanceId?: string, ContactFlowId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listContactFlowAliasesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listContactFlowAliasesAsync(array{InstanceId?: string, ContactFlowId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \Aws\Result listContactFlowModuleAliases(array $args = [])
  * @phpstan-method \Aws\Result listContactFlowModuleAliases(array{InstanceId?: string, ContactFlowModuleId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listContactFlowModuleAliasesAsync(array $args = [])
@@ -2467,7 +2593,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listContactReferences(array{
  *     InstanceId?: string,
  *     ContactId?: string,
- *     ReferenceTypes?: list<'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'>,
+ *     ReferenceTypes?: list<'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED'>,
  *     NextToken?: string,
  *     ...,
  * } $args = [])
@@ -2475,7 +2601,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listContactReferencesAsync(array{
  *     InstanceId?: string,
  *     ContactId?: string,
- *     ReferenceTypes?: list<'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'>,
+ *     ReferenceTypes?: list<'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED'>,
  *     NextToken?: string,
  *     ...,
  * } $args = [])
@@ -2769,6 +2895,10 @@ use Aws\AwsClient;
  *     NextToken?: string,
  *     OutputType?: 'Raw'|'Redacted',
  *     SegmentTypes?: list<'Attachments'|'Categories'|'Event'|'ExtractedInformation'|'Issues'|'PostContactSummary'|'Transcript'>,
+ *     ListFilter?: array{
+ *         CategoriesAttributeFilter?: array{OrConditions?: list<array>, AndCondition?: array, TagCondition?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listRealtimeContactAnalysisSegmentsV2Async(array $args = [])
@@ -2779,8 +2909,16 @@ use Aws\AwsClient;
  *     NextToken?: string,
  *     OutputType?: 'Raw'|'Redacted',
  *     SegmentTypes?: list<'Attachments'|'Categories'|'Event'|'ExtractedInformation'|'Issues'|'PostContactSummary'|'Transcript'>,
+ *     ListFilter?: array{
+ *         CategoriesAttributeFilter?: array{OrConditions?: list<array>, AndCondition?: array, TagCondition?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listReplicationFindings(array $args = [])
+ * @phpstan-method \Aws\Result listReplicationFindings(array{InstanceId?: string, ResourceType?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listReplicationFindingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listReplicationFindingsAsync(array{InstanceId?: string, ResourceType?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listRoutingProfileManualAssignmentQueues(array $args = [])
  * @phpstan-method \Aws\Result listRoutingProfileManualAssignmentQueues(array{InstanceId?: string, RoutingProfileId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listRoutingProfileManualAssignmentQueuesAsync(array $args = [])
@@ -2797,7 +2935,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listRules(array{
  *     InstanceId?: string,
  *     PublishStatus?: 'DRAFT'|'PUBLISHED',
- *     EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *     EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *     MaxResults?: int,
  *     NextToken?: string,
  *     ...,
@@ -2806,7 +2944,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listRulesAsync(array{
  *     InstanceId?: string,
  *     PublishStatus?: 'DRAFT'|'PUBLISHED',
- *     EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *     EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *     MaxResults?: int,
  *     NextToken?: string,
  *     ...,
@@ -4258,7 +4396,7 @@ use Aws\AwsClient;
  *     FileName?: string,
  *     FileSizeInBytes?: int,
  *     UrlExpiryInSeconds?: int,
- *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICE_RECORDING',
+ *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED'|'VOICE_RECORDING',
  *     AssociatedResourceArn?: string,
  *     CreatedBy?: array{ConnectUserArn?: string, AWSIdentityArn?: string, ...},
  *     Tags?: array<string, string>,
@@ -4271,7 +4409,7 @@ use Aws\AwsClient;
  *     FileName?: string,
  *     FileSizeInBytes?: int,
  *     UrlExpiryInSeconds?: int,
- *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICE_RECORDING',
+ *     FileUseCaseType?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED'|'VOICE_RECORDING',
  *     AssociatedResourceArn?: string,
  *     CreatedBy?: array{ConnectUserArn?: string, AWSIdentityArn?: string, ...},
  *     Tags?: array<string, string>,
@@ -4380,6 +4518,11 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     ContactId?: string,
  *     EvaluationFormId?: string,
+ *     ContactParticipant?: array{
+ *         ContactParticipantRole?: 'AGENT'|'AI_AGENT'|'CUSTOMER'|'CUSTOM_BOT'|'LEX_BOT'|'SYSTEM',
+ *         ContactParticipantId?: string,
+ *         ...,
+ *     },
  *     AutoEvaluationConfiguration?: array{Enabled?: bool, ...},
  *     ClientToken?: string,
  *     Tags?: array<string, string>,
@@ -4390,6 +4533,11 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     ContactId?: string,
  *     EvaluationFormId?: string,
+ *     ContactParticipant?: array{
+ *         ContactParticipantRole?: 'AGENT'|'AI_AGENT'|'CUSTOMER'|'CUSTOM_BOT'|'LEX_BOT'|'SYSTEM',
+ *         ContactParticipantId?: string,
+ *         ...,
+ *     },
  *     AutoEvaluationConfiguration?: array{Enabled?: bool, ...},
  *     ClientToken?: string,
  *     Tags?: array<string, string>,
@@ -4451,8 +4599,8 @@ use Aws\AwsClient;
  *     Description?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4487,8 +4635,8 @@ use Aws\AwsClient;
  *     Description?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4631,8 +4779,8 @@ use Aws\AwsClient;
  *     Description?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4658,8 +4806,8 @@ use Aws\AwsClient;
  *     Description?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4692,8 +4840,8 @@ use Aws\AwsClient;
  *     Name?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4724,8 +4872,8 @@ use Aws\AwsClient;
  *     Name?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4766,8 +4914,8 @@ use Aws\AwsClient;
  *     RelatedContactId?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4798,8 +4946,8 @@ use Aws\AwsClient;
  *     RelatedContactId?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -4989,8 +5137,8 @@ use Aws\AwsClient;
  *     Description?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -5015,6 +5163,7 @@ use Aws\AwsClient;
  *         Address?: string,
  *         ...,
  *     },
+ *     AdditionalRecipients?: array{CcEmailAddresses?: list<array>, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateContactAsync(array $args = [])
@@ -5025,8 +5174,8 @@ use Aws\AwsClient;
  *     Description?: string,
  *     References?: array<string, array{
  *         Value?: string,
- *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL',
- *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'FAILED'|'PROCESSING'|'REJECTED',
+ *         Type?: 'ATTACHMENT'|'CONTACT_ANALYSIS'|'DATE'|'EMAIL'|'EMAIL_MESSAGE'|'EMAIL_MESSAGE_PLAIN_TEXT'|'EMAIL_MESSAGE_PLAIN_TEXT_REDACTED'|'EMAIL_MESSAGE_REDACTED'|'NUMBER'|'STRING'|'URL'|'VOICEMAIL_ANALYSIS'|'VOICEMAIL_ANALYSIS_REDACTED'|'VOICEMAIL_RECORDING'|'VOICEMAIL_RECORDING_REDACTED',
+ *         Status?: 'APPROVED'|'AVAILABLE'|'DELETED'|'DRAFTING'|'FAILED'|'PROCESSING'|'REJECTED',
  *         Arn?: string,
  *         StatusReason?: string,
  *         ...,
@@ -5051,6 +5200,7 @@ use Aws\AwsClient;
  *         Address?: string,
  *         ...,
  *     },
+ *     AdditionalRecipients?: array{CcEmailAddresses?: list<array>, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateContactAttributes(array $args = [])
@@ -5073,6 +5223,26 @@ use Aws\AwsClient;
  *     Answers?: array<string, array{Value?: array, ...}>,
  *     Notes?: array<string, array{Value?: string, ...}>,
  *     UpdatedBy?: array{ConnectUserArn?: string, ...},
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateContactFlowAlias(array $args = [])
+ * @phpstan-method \Aws\Result updateContactFlowAlias(array{
+ *     InstanceId?: string,
+ *     ContactFlowId?: string,
+ *     AliasId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     ContactFlowVersion?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateContactFlowAliasAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateContactFlowAliasAsync(array{
+ *     InstanceId?: string,
+ *     ContactFlowId?: string,
+ *     AliasId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     ContactFlowVersion?: int,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateContactFlowContent(array $args = [])
@@ -5298,8 +5468,15 @@ use Aws\AwsClient;
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
  *     AsDraft?: bool,
  *     ClientToken?: string,
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
- *     LanguageConfiguration?: array{FormLanguage?: 'de-DE'|'en-US'|'es-ES'|'fr-FR'|'it-IT'|'ja-JP'|'ko-KR'|'ms-MY'|'pt-BR'|'zh-CN', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
+ *     LanguageConfiguration?: array{
+ *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
+ *         ...,
+ *     },
  *     AIVersion?: string,
  *     ...,
  * } $args = [])
@@ -5322,8 +5499,15 @@ use Aws\AwsClient;
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
  *     AsDraft?: bool,
  *     ClientToken?: string,
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
- *     LanguageConfiguration?: array{FormLanguage?: 'de-DE'|'en-US'|'es-ES'|'fr-FR'|'it-IT'|'ja-JP'|'ko-KR'|'ms-MY'|'pt-BR'|'zh-CN', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
+ *     LanguageConfiguration?: array{
+ *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
+ *         ...,
+ *     },
  *     AIVersion?: string,
  *     ...,
  * } $args = [])
@@ -5446,7 +5630,7 @@ use Aws\AwsClient;
  * @method \Aws\Result updateInstanceAttribute(array $args = [])
  * @phpstan-method \Aws\Result updateInstanceAttribute(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     Value?: string,
  *     ClientToken?: string,
  *     ...,
@@ -5454,7 +5638,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise updateInstanceAttributeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateInstanceAttributeAsync(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     Value?: string,
  *     ClientToken?: string,
  *     ...,
@@ -5519,6 +5703,20 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateNotificationContent(array{InstanceId?: string, NotificationId?: string, Content?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateNotificationContentAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateNotificationContentAsync(array{InstanceId?: string, NotificationId?: string, Content?: array<string, string>, ...} $args = [])
+ * @method \Aws\Result updateOutboundEmailContactMessage(array $args = [])
+ * @phpstan-method \Aws\Result updateOutboundEmailContactMessage(array{
+ *     InstanceId?: string,
+ *     ContactId?: string,
+ *     EmailMessage?: array{MessageSourceType?: 'RAW', RawMessage?: array{Body?: string, ContentType?: string, ...}, ...},
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateOutboundEmailContactMessageAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateOutboundEmailContactMessageAsync(array{
+ *     InstanceId?: string,
+ *     ContactId?: string,
+ *     EmailMessage?: array{MessageSourceType?: 'RAW', RawMessage?: array{Body?: string, ContentType?: string, ...}, ...},
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateParticipantAuthentication(array $args = [])
  * @phpstan-method \Aws\Result updateParticipantAuthentication(array{State?: string, InstanceId?: string, Code?: string, Error?: string, ErrorDescription?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateParticipantAuthenticationAsync(array $args = [])
@@ -5712,7 +5910,7 @@ use Aws\AwsClient;
  *     Name?: string,
  *     Function?: string,
  *     Actions?: list<array{
- *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
+ *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_EMAILS'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
  *         TaskAction?: array,
  *         EventBridgeAction?: array,
  *         AssignContactCategoryAction?: array,
@@ -5721,6 +5919,7 @@ use Aws\AwsClient;
  *         UpdateCaseAction?: array,
  *         AssignSlaAction?: array,
  *         EndAssociatedTasksAction?: array,
+ *         EndAssociatedEmailsAction?: array,
  *         SubmitAutoEvaluationAction?: array,
  *         ExtractInformationAction?: array,
  *         SendInAppNotificationAction?: array,
@@ -5737,7 +5936,7 @@ use Aws\AwsClient;
  *     Name?: string,
  *     Function?: string,
  *     Actions?: list<array{
- *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
+ *         ActionType?: 'ASSIGN_CONTACT_CATEGORY'|'ASSIGN_SLA'|'CREATE_CASE'|'CREATE_TASK'|'END_ASSOCIATED_EMAILS'|'END_ASSOCIATED_TASKS'|'EXTRACT_INFORMATION'|'GENERATE_EVENTBRIDGE_EVENT'|'SEND_IN_APP_NOTIFICATION'|'SEND_NOTIFICATION'|'SUBMIT_AUTO_EVALUATION'|'UPDATE_CASE',
  *         TaskAction?: array,
  *         EventBridgeAction?: array,
  *         AssignContactCategoryAction?: array,
@@ -5746,6 +5945,7 @@ use Aws\AwsClient;
  *         UpdateCaseAction?: array,
  *         AssignSlaAction?: array,
  *         EndAssociatedTasksAction?: array,
+ *         EndAssociatedEmailsAction?: array,
  *         SubmitAutoEvaluationAction?: array,
  *         ExtractInformationAction?: array,
  *         SendInAppNotificationAction?: array,
@@ -5801,6 +6001,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     ContactFlowId?: string,
  *     SelfAssignFlowId?: string,
+ *     ContactHooks?: array{WrapUpFlowId?: string, ...},
  *     Constraints?: array{RequiredFields?: list<array>, ReadOnlyFields?: list<array>, InvisibleFields?: list<array>, ...},
  *     Defaults?: array{DefaultFieldValues?: list<array>, ...},
  *     Status?: 'ACTIVE'|'INACTIVE',
@@ -5821,6 +6022,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     ContactFlowId?: string,
  *     SelfAssignFlowId?: string,
+ *     ContactHooks?: array{WrapUpFlowId?: string, ...},
  *     Constraints?: array{RequiredFields?: list<array>, ReadOnlyFields?: list<array>, InvisibleFields?: list<array>, ...},
  *     Defaults?: array{DefaultFieldValues?: list<array>, ...},
  *     Status?: 'ACTIVE'|'INACTIVE',
@@ -5840,11 +6042,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Name?: string,
  *     Description?: string,
  *     Status?: 'PUBLISHED'|'SAVED',
@@ -5859,11 +6091,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Name?: string,
  *     Description?: string,
  *     Status?: 'PUBLISHED'|'SAVED',
@@ -6124,8 +6386,8 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateWorkspaceVisibility(array $args = [])
- * @phpstan-method \Aws\Result updateWorkspaceVisibility(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE', ...} $args = [])
+ * @phpstan-method \Aws\Result updateWorkspaceVisibility(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE'|'PUBLIC', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateWorkspaceVisibilityAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise updateWorkspaceVisibilityAsync(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE', ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateWorkspaceVisibilityAsync(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE'|'PUBLIC', ...} $args = [])
  */
 class ConnectClient extends AwsClient {}

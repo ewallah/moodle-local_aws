@@ -330,6 +330,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeAccountLimits(array{...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAccountLimitsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeAccountLimitsAsync(array{...} $args = [])
+ * @method \Aws\Result describeAccountSettings(array $args = [])
+ * @phpstan-method \Aws\Result describeAccountSettings(array{Name?: string, NextToken?: string, MaxRecords?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeAccountSettingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeAccountSettingsAsync(array{Name?: string, NextToken?: string, MaxRecords?: int, ...} $args = [])
  * @method \Aws\Result describeAdjustmentTypes(array $args = [])
  * @phpstan-method \Aws\Result describeAdjustmentTypes(array{...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAdjustmentTypesAsync(array $args = [])
@@ -338,6 +342,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeAutoScalingGroups(array{
  *     AutoScalingGroupNames?: list<string>,
  *     IncludeInstances?: bool,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
@@ -347,15 +352,16 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise describeAutoScalingGroupsAsync(array{
  *     AutoScalingGroupNames?: list<string>,
  *     IncludeInstances?: bool,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result describeAutoScalingInstances(array $args = [])
- * @phpstan-method \Aws\Result describeAutoScalingInstances(array{InstanceIds?: list<string>, MaxRecords?: int, NextToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result describeAutoScalingInstances(array{InstanceIds?: list<string>, IncludeManagedResources?: bool, MaxRecords?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAutoScalingInstancesAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise describeAutoScalingInstancesAsync(array{InstanceIds?: list<string>, MaxRecords?: int, NextToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeAutoScalingInstancesAsync(array{InstanceIds?: list<string>, IncludeManagedResources?: bool, MaxRecords?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result describeAutoScalingNotificationTypes(array $args = [])
  * @phpstan-method \Aws\Result describeAutoScalingNotificationTypes(array{...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAutoScalingNotificationTypesAsync(array $args = [])
@@ -401,14 +407,27 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise describeMetricCollectionTypesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeMetricCollectionTypesAsync(array{...} $args = [])
  * @method \Aws\Result describeNotificationConfigurations(array $args = [])
- * @phpstan-method \Aws\Result describeNotificationConfigurations(array{AutoScalingGroupNames?: list<string>, NextToken?: string, MaxRecords?: int, ...} $args = [])
+ * @phpstan-method \Aws\Result describeNotificationConfigurations(array{
+ *     AutoScalingGroupNames?: list<string>,
+ *     IncludeManagedResources?: bool,
+ *     NextToken?: string,
+ *     MaxRecords?: int,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeNotificationConfigurationsAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise describeNotificationConfigurationsAsync(array{AutoScalingGroupNames?: list<string>, NextToken?: string, MaxRecords?: int, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeNotificationConfigurationsAsync(array{
+ *     AutoScalingGroupNames?: list<string>,
+ *     IncludeManagedResources?: bool,
+ *     NextToken?: string,
+ *     MaxRecords?: int,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result describePolicies(array $args = [])
  * @phpstan-method \Aws\Result describePolicies(array{
  *     AutoScalingGroupName?: string,
  *     PolicyNames?: list<string>,
  *     PolicyTypes?: list<string>,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     ...,
@@ -418,6 +437,7 @@ use Aws\AwsClient;
  *     AutoScalingGroupName?: string,
  *     PolicyNames?: list<string>,
  *     PolicyTypes?: list<string>,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     ...,
@@ -427,6 +447,7 @@ use Aws\AwsClient;
  *     ActivityIds?: list<string>,
  *     AutoScalingGroupName?: string,
  *     IncludeDeletedGroups?: bool,
+ *     IncludeManagedResources?: bool,
  *     MaxRecords?: int,
  *     NextToken?: string,
  *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
@@ -437,6 +458,7 @@ use Aws\AwsClient;
  *     ActivityIds?: list<string>,
  *     AutoScalingGroupName?: string,
  *     IncludeDeletedGroups?: bool,
+ *     IncludeManagedResources?: bool,
  *     MaxRecords?: int,
  *     NextToken?: string,
  *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
@@ -452,6 +474,7 @@ use Aws\AwsClient;
  *     ScheduledActionNames?: list<string>,
  *     StartTime?: int|string|\DateTimeInterface,
  *     EndTime?: int|string|\DateTimeInterface,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     ...,
@@ -462,6 +485,7 @@ use Aws\AwsClient;
  *     ScheduledActionNames?: list<string>,
  *     StartTime?: int|string|\DateTimeInterface,
  *     EndTime?: int|string|\DateTimeInterface,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     ...,
@@ -469,6 +493,7 @@ use Aws\AwsClient;
  * @method \Aws\Result describeTags(array $args = [])
  * @phpstan-method \Aws\Result describeTags(array{
  *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     ...,
@@ -476,6 +501,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise describeTagsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeTagsAsync(array{
  *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     IncludeManagedResources?: bool,
  *     NextToken?: string,
  *     MaxRecords?: int,
  *     ...,
@@ -588,6 +614,10 @@ use Aws\AwsClient;
  *     RetryStrategy?: 'none'|'retry-with-group-configuration',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result putAccountSetting(array $args = [])
+ * @phpstan-method \Aws\Result putAccountSetting(array{Name?: string, Value?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise putAccountSettingAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putAccountSettingAsync(array{Name?: string, Value?: string, ...} $args = [])
  * @method \Aws\Result putLifecycleHook(array $args = [])
  * @phpstan-method \Aws\Result putLifecycleHook(array{
  *     LifecycleHookName?: string,
@@ -631,7 +661,7 @@ use Aws\AwsClient;
  *     EstimatedInstanceWarmup?: int,
  *     TargetTrackingConfiguration?: array{
  *         PredefinedMetricSpecification?: array{
- *             PredefinedMetricType?: 'ALBRequestCountPerTarget'|'ASGAverageCPUUtilization'|'ASGAverageNetworkIn'|'ASGAverageNetworkOut',
+ *             PredefinedMetricType?: 'ALBRequestCountPerTarget'|'ASGAverageCPUUtilization'|'ASGAverageCPUUtilizationHighResolution'|'ASGAverageNetworkIn'|'ASGAverageNetworkOut',
  *             ResourceLabel?: string,
  *             ...,
  *         },
@@ -675,7 +705,7 @@ use Aws\AwsClient;
  *     EstimatedInstanceWarmup?: int,
  *     TargetTrackingConfiguration?: array{
  *         PredefinedMetricSpecification?: array{
- *             PredefinedMetricType?: 'ALBRequestCountPerTarget'|'ASGAverageCPUUtilization'|'ASGAverageNetworkIn'|'ASGAverageNetworkOut',
+ *             PredefinedMetricType?: 'ALBRequestCountPerTarget'|'ASGAverageCPUUtilization'|'ASGAverageCPUUtilizationHighResolution'|'ASGAverageNetworkIn'|'ASGAverageNetworkOut',
  *             ResourceLabel?: string,
  *             ...,
  *         },

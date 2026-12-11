@@ -88,16 +88,24 @@ use Aws\AwsClient;
  * @method \Aws\Result createCodeSecurityIntegration(array $args = [])
  * @phpstan-method \Aws\Result createCodeSecurityIntegration(array{
  *     name?: string,
- *     type?: 'GITHUB'|'GITLAB_SELF_MANAGED',
- *     details?: array{gitlabSelfManaged?: array{instanceUrl?: string, accessToken?: string, ...}, ...},
+ *     type?: 'GITHUB'|'GITHUB_ENTERPRISE_SERVER'|'GITLAB_SELF_MANAGED',
+ *     details?: array{
+ *         gitlabSelfManaged?: array{instanceUrl?: string, accessToken?: string, vpcConfiguration?: array, ...},
+ *         githubEnterprise?: array{instanceUrl?: string, vpcConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createCodeSecurityIntegrationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createCodeSecurityIntegrationAsync(array{
  *     name?: string,
- *     type?: 'GITHUB'|'GITLAB_SELF_MANAGED',
- *     details?: array{gitlabSelfManaged?: array{instanceUrl?: string, accessToken?: string, ...}, ...},
+ *     type?: 'GITHUB'|'GITHUB_ENTERPRISE_SERVER'|'GITLAB_SELF_MANAGED',
+ *     details?: array{
+ *         gitlabSelfManaged?: array{instanceUrl?: string, accessToken?: string, vpcConfiguration?: array, ...},
+ *         githubEnterprise?: array{instanceUrl?: string, vpcConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
@@ -133,13 +141,20 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createConnector(array{
  *     clientToken?: string,
  *     name?: string,
- *     provider?: 'AZURE',
+ *     provider?: 'AZURE'|'GCP',
  *     description?: string,
  *     providerDetail?: array{
  *         azure?: array{
  *             awsConfigConnectorArn?: string,
  *             scopeConfiguration?: array,
  *             azureRegions?: list<string>,
+ *             autoInstallVMScanner?: bool,
+ *             ...,
+ *         },
+ *         gcp?: array{
+ *             awsConfigConnectorArn?: string,
+ *             scopeConfiguration?: array,
+ *             gcpRegions?: list<string>,
  *             autoInstallVMScanner?: bool,
  *             ...,
  *         },
@@ -152,13 +167,20 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createConnectorAsync(array{
  *     clientToken?: string,
  *     name?: string,
- *     provider?: 'AZURE',
+ *     provider?: 'AZURE'|'GCP',
  *     description?: string,
  *     providerDetail?: array{
  *         azure?: array{
  *             awsConfigConnectorArn?: string,
  *             scopeConfiguration?: array,
  *             azureRegions?: list<string>,
+ *             autoInstallVMScanner?: bool,
+ *             ...,
+ *         },
+ *         gcp?: array{
+ *             awsConfigConnectorArn?: string,
+ *             scopeConfiguration?: array,
+ *             gcpRegions?: list<string>,
  *             autoInstallVMScanner?: bool,
  *             ...,
  *         },
@@ -218,6 +240,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -295,6 +321,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -370,6 +400,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -392,7 +426,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     reportFormat?: 'CSV'|'JSON',
- *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, ...},
+ *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, expectedBucketOwner?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createFindingsReportAsync(array $args = [])
@@ -444,6 +478,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -466,7 +504,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     reportFormat?: 'CSV'|'JSON',
- *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, ...},
+ *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, expectedBucketOwner?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createSbomExport(array $args = [])
@@ -494,7 +532,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     reportFormat?: 'CYCLONEDX_1_4'|'SPDX_2_3',
- *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, ...},
+ *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, expectedBucketOwner?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createSbomExportAsync(array $args = [])
@@ -522,7 +560,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     reportFormat?: 'CYCLONEDX_1_4'|'SPDX_2_3',
- *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, ...},
+ *     s3Destination?: array{bucketName?: string, keyPrefix?: string, kmsKeyArn?: string, expectedBucketOwner?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result deleteCisScanConfiguration(array $args = [])
@@ -660,13 +698,13 @@ use Aws\AwsClient;
  * @method \Aws\Result getEncryptionKey(array $args = [])
  * @phpstan-method \Aws\Result getEncryptionKey(array{
  *     scanType?: 'CODE'|'NETWORK'|'PACKAGE',
- *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'MACHINE_IMAGE'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise getEncryptionKeyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getEncryptionKeyAsync(array{
  *     scanType?: 'CODE'|'NETWORK'|'PACKAGE',
- *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'MACHINE_IMAGE'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *     ...,
  * } $args = [])
  * @method \Aws\Result getFindingsReportStatus(array $args = [])
@@ -677,6 +715,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getMember(array{accountId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getMemberAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getMemberAsync(array{accountId?: string, ...} $args = [])
+ * @method \Aws\Result getOnDemandScanStatus(array $args = [])
+ * @phpstan-method \Aws\Result getOnDemandScanStatus(array{resourceId?: string, scanId?: string, resourceType?: 'AMI', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getOnDemandScanStatusAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getOnDemandScanStatusAsync(array{resourceId?: string, scanId?: string, resourceType?: 'AMI', ...} $args = [])
  * @method \Aws\Result getSbomExport(array $args = [])
  * @phpstan-method \Aws\Result getSbomExport(array{reportId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getSbomExportAsync(array $args = [])
@@ -896,6 +938,7 @@ use Aws\AwsClient;
  *         lambdaFunctionName?: list<array>,
  *         lambdaFunctionTags?: list<array>,
  *         lambdaFunctionRuntime?: list<array>,
+ *         machineImageTags?: list<array>,
  *         lastScannedAt?: list<array>,
  *         scanMode?: list<array>,
  *         imagePulledAt?: list<array>,
@@ -937,6 +980,7 @@ use Aws\AwsClient;
  *         lambdaFunctionName?: list<array>,
  *         lambdaFunctionTags?: list<array>,
  *         lambdaFunctionRuntime?: list<array>,
+ *         machineImageTags?: list<array>,
  *         lastScannedAt?: list<array>,
  *         scanMode?: list<array>,
  *         imagePulledAt?: list<array>,
@@ -976,6 +1020,7 @@ use Aws\AwsClient;
  *         lambdaFunctionName?: list<array>,
  *         lambdaFunctionTags?: list<array>,
  *         lambdaFunctionRuntime?: list<array>,
+ *         machineImageTags?: list<array>,
  *         lastScannedAt?: list<array>,
  *         scanMode?: list<array>,
  *         imagePulledAt?: list<array>,
@@ -1017,6 +1062,7 @@ use Aws\AwsClient;
  *         lambdaFunctionName?: list<array>,
  *         lambdaFunctionTags?: list<array>,
  *         lambdaFunctionRuntime?: list<array>,
+ *         machineImageTags?: list<array>,
  *         lastScannedAt?: list<array>,
  *         scanMode?: list<array>,
  *         imagePulledAt?: list<array>,
@@ -1060,7 +1106,7 @@ use Aws\AwsClient;
  *     aggregationRequest?: array{
  *         accountAggregation?: array{
  *             findingType?: 'CODE_VULNERABILITY'|'NETWORK_REACHABILITY'|'PACKAGE_VULNERABILITY',
- *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'ALL'|'CRITICAL'|'HIGH',
  *             ...,
@@ -1069,6 +1115,7 @@ use Aws\AwsClient;
  *             amis?: list<array>,
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'AFFECTED_INSTANCES'|'ALL'|'CRITICAL'|'HIGH',
+ *             scanSources?: list<'INSTANCE_SCAN'|'MACHINE_IMAGE_SCAN'>,
  *             ...,
  *         },
  *         awsEcrContainerAggregation?: array{
@@ -1094,7 +1141,7 @@ use Aws\AwsClient;
  *         },
  *         findingTypeAggregation?: array{
  *             findingType?: 'CODE_VULNERABILITY'|'NETWORK_REACHABILITY'|'PACKAGE_VULNERABILITY',
- *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'ALL'|'CRITICAL'|'HIGH',
  *             ...,
@@ -1122,7 +1169,7 @@ use Aws\AwsClient;
  *         titleAggregation?: array{
  *             titles?: list<array>,
  *             vulnerabilityIds?: list<array>,
- *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *             findingType?: 'CODE_VULNERABILITY'|'NETWORK_REACHABILITY'|'PACKAGE_VULNERABILITY',
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'ALL'|'CRITICAL'|'HIGH',
@@ -1212,7 +1259,7 @@ use Aws\AwsClient;
  *     aggregationRequest?: array{
  *         accountAggregation?: array{
  *             findingType?: 'CODE_VULNERABILITY'|'NETWORK_REACHABILITY'|'PACKAGE_VULNERABILITY',
- *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'ALL'|'CRITICAL'|'HIGH',
  *             ...,
@@ -1221,6 +1268,7 @@ use Aws\AwsClient;
  *             amis?: list<array>,
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'AFFECTED_INSTANCES'|'ALL'|'CRITICAL'|'HIGH',
+ *             scanSources?: list<'INSTANCE_SCAN'|'MACHINE_IMAGE_SCAN'>,
  *             ...,
  *         },
  *         awsEcrContainerAggregation?: array{
@@ -1246,7 +1294,7 @@ use Aws\AwsClient;
  *         },
  *         findingTypeAggregation?: array{
  *             findingType?: 'CODE_VULNERABILITY'|'NETWORK_REACHABILITY'|'PACKAGE_VULNERABILITY',
- *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'ALL'|'CRITICAL'|'HIGH',
  *             ...,
@@ -1274,7 +1322,7 @@ use Aws\AwsClient;
  *         titleAggregation?: array{
  *             titles?: list<array>,
  *             vulnerabilityIds?: list<array>,
- *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *             resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *             findingType?: 'CODE_VULNERABILITY'|'NETWORK_REACHABILITY'|'PACKAGE_VULNERABILITY',
  *             sortOrder?: 'ASC'|'DESC',
  *             sortBy?: 'ALL'|'CRITICAL'|'HIGH',
@@ -1406,6 +1454,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -1485,6 +1537,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -1517,6 +1573,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listMembers(array{onlyAssociated?: bool, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listMembersAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listMembersAsync(array{onlyAssociated?: bool, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listOnDemandScans(array $args = [])
+ * @phpstan-method \Aws\Result listOnDemandScans(array{resourceId?: string, resourceType?: 'AMI', maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listOnDemandScansAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listOnDemandScansAsync(array{resourceId?: string, resourceType?: 'AMI', maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \Aws\Result listTagsForResource(array $args = [])
  * @phpstan-method \Aws\Result listTagsForResource(array{resourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array $args = [])
@@ -1528,13 +1588,13 @@ use Aws\AwsClient;
  * @method \Aws\Result resetEncryptionKey(array $args = [])
  * @phpstan-method \Aws\Result resetEncryptionKey(array{
  *     scanType?: 'CODE'|'NETWORK'|'PACKAGE',
- *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'MACHINE_IMAGE'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise resetEncryptionKeyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise resetEncryptionKeyAsync(array{
  *     scanType?: 'CODE'|'NETWORK'|'PACKAGE',
- *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'MACHINE_IMAGE'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *     ...,
  * } $args = [])
  * @method \Aws\Result searchVulnerabilities(array $args = [])
@@ -1577,6 +1637,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result startCodeSecurityScan(array{clientToken?: string, resource?: array{projectId?: string, ...}, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise startCodeSecurityScanAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise startCodeSecurityScanAsync(array{clientToken?: string, resource?: array{projectId?: string, ...}, ...} $args = [])
+ * @method \Aws\Result startOnDemandScan(array $args = [])
+ * @phpstan-method \Aws\Result startOnDemandScan(array{resourceId?: string, resourceType?: 'AMI', clientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise startOnDemandScanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startOnDemandScanAsync(array{resourceId?: string, resourceType?: 'AMI', clientToken?: string, ...} $args = [])
  * @method \Aws\Result stopCisSession(array $args = [])
  * @phpstan-method \Aws\Result stopCisSession(array{
  *     scanJobId?: string,
@@ -1669,8 +1733,9 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateCodeSecurityIntegration(array{
  *     integrationArn?: string,
  *     details?: array{
- *         gitlabSelfManaged?: array{authCode?: string, ...},
- *         github?: array{code?: string, installationId?: string, ...},
+ *         gitlabSelfManaged?: array{authCode?: string, stateToken?: string, ...},
+ *         github?: array{code?: string, installationId?: string, stateToken?: string, ...},
+ *         githubEnterpriseServer?: array{appInstallation?: array, appRegistration?: array, ...},
  *         ...,
  *     },
  *     ...,
@@ -1679,8 +1744,9 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise updateCodeSecurityIntegrationAsync(array{
  *     integrationArn?: string,
  *     details?: array{
- *         gitlabSelfManaged?: array{authCode?: string, ...},
- *         github?: array{code?: string, installationId?: string, ...},
+ *         gitlabSelfManaged?: array{authCode?: string, stateToken?: string, ...},
+ *         github?: array{code?: string, installationId?: string, stateToken?: string, ...},
+ *         githubEnterpriseServer?: array{appInstallation?: array, appRegistration?: array, ...},
  *         ...,
  *     },
  *     ...,
@@ -1717,7 +1783,24 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     ec2Configuration?: array{scanMode?: 'EC2_HYBRID'|'EC2_SSM_AGENT_BASED', activateVMScanner?: bool, ...},
- *     updateConfigurationInheritance?: array{ec2Configuration?: 'INHERIT_FROM_ADMIN', ecrConfiguration?: 'INHERIT_FROM_ADMIN', ...},
+ *     amiConfiguration?: array{
+ *         lastLaunchedWithin?: 'DAYS_14'|'DAYS_180'|'DAYS_30'|'DAYS_60'|'DAYS_7'|'DAYS_90',
+ *         createdWithin?: 'DAYS_14'|'DAYS_180'|'DAYS_30'|'DAYS_60'|'DAYS_7'|'DAYS_90',
+ *         scanModeConfiguration?: array{
+ *             scanMode?: 'SCAN_ALL'|'TARGET_SCANNING',
+ *             tags?: list<array>,
+ *             excludeCopiedAmis?: bool,
+ *             excludeBackupDlmAmis?: bool,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     updateConfigurationInheritance?: array{
+ *         ec2Configuration?: 'INHERIT_FROM_ADMIN',
+ *         ecrConfiguration?: 'INHERIT_FROM_ADMIN',
+ *         amiConfiguration?: 'INHERIT_FROM_ADMIN',
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateConfigurationAsync(array $args = [])
@@ -1730,7 +1813,24 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     ec2Configuration?: array{scanMode?: 'EC2_HYBRID'|'EC2_SSM_AGENT_BASED', activateVMScanner?: bool, ...},
- *     updateConfigurationInheritance?: array{ec2Configuration?: 'INHERIT_FROM_ADMIN', ecrConfiguration?: 'INHERIT_FROM_ADMIN', ...},
+ *     amiConfiguration?: array{
+ *         lastLaunchedWithin?: 'DAYS_14'|'DAYS_180'|'DAYS_30'|'DAYS_60'|'DAYS_7'|'DAYS_90',
+ *         createdWithin?: 'DAYS_14'|'DAYS_180'|'DAYS_30'|'DAYS_60'|'DAYS_7'|'DAYS_90',
+ *         scanModeConfiguration?: array{
+ *             scanMode?: 'SCAN_ALL'|'TARGET_SCANNING',
+ *             tags?: list<array>,
+ *             excludeCopiedAmis?: bool,
+ *             excludeBackupDlmAmis?: bool,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     updateConfigurationInheritance?: array{
+ *         ec2Configuration?: 'INHERIT_FROM_ADMIN',
+ *         ecrConfiguration?: 'INHERIT_FROM_ADMIN',
+ *         amiConfiguration?: 'INHERIT_FROM_ADMIN',
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateConnector(array $args = [])
@@ -1739,6 +1839,7 @@ use Aws\AwsClient;
  *     description?: string,
  *     providerDetail?: array{
  *         azure?: array{azureRegions?: list<string>, scopeConfiguration?: array, autoInstallVMScanner?: bool, ...},
+ *         gcp?: array{gcpRegions?: list<string>, scopeConfiguration?: array, autoInstallVMScanner?: bool, ...},
  *         ...,
  *     },
  *     ...,
@@ -1749,6 +1850,7 @@ use Aws\AwsClient;
  *     description?: string,
  *     providerDetail?: array{
  *         azure?: array{azureRegions?: list<string>, scopeConfiguration?: array, autoInstallVMScanner?: bool, ...},
+ *         gcp?: array{gcpRegions?: list<string>, scopeConfiguration?: array, autoInstallVMScanner?: bool, ...},
  *         ...,
  *     },
  *     ...,
@@ -1787,14 +1889,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateEncryptionKey(array{
  *     kmsKeyId?: string,
  *     scanType?: 'CODE'|'NETWORK'|'PACKAGE',
- *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'MACHINE_IMAGE'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateEncryptionKeyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateEncryptionKeyAsync(array{
  *     kmsKeyId?: string,
  *     scanType?: 'CODE'|'NETWORK'|'PACKAGE',
- *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites',
+ *     resourceType?: 'AWS_EC2_INSTANCE'|'AWS_ECR_CONTAINER_IMAGE'|'AWS_ECR_REPOSITORY'|'AWS_LAMBDA_FUNCTION'|'CODE_REPOSITORY'|'MACHINE_IMAGE'|'Microsoft.Compute/virtualMachines'|'Microsoft.ContainerRegistry/registry/containerImage'|'Microsoft.Web/sites'|'artifactregistry.googleapis.com/DockerImage'|'cloudfunctions.googleapis.com/Function'|'compute.googleapis.com/Instance',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateFilter(array $args = [])
@@ -1848,6 +1950,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -1925,6 +2031,10 @@ use Aws\AwsClient;
  *         epssScore?: list<array>,
  *         codeRepositoryProjectName?: list<array>,
  *         codeRepositoryProviderType?: list<array>,
+ *         machineImageId?: list<array>,
+ *         machineImageName?: list<array>,
+ *         machineImageOwnerAccountId?: list<array>,
+ *         machineImagePlatform?: list<array>,
  *         cloudProvider?: list<array>,
  *         cloudProviderRegion?: list<array>,
  *         cloudProviderAccountId?: list<array>,
@@ -1957,12 +2067,12 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise updateOrgEc2DeepInspectionConfigurationAsync(array{orgPackagePaths?: list<string>, ...} $args = [])
  * @method \Aws\Result updateOrganizationConfiguration(array $args = [])
  * @phpstan-method \Aws\Result updateOrganizationConfiguration(array{
- *     autoEnable?: array{ec2?: bool, ecr?: bool, lambda?: bool, lambdaCode?: bool, codeRepository?: bool, ...},
+ *     autoEnable?: array{ec2?: bool, ecr?: bool, lambda?: bool, lambdaCode?: bool, codeRepository?: bool, ami?: bool, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateOrganizationConfigurationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateOrganizationConfigurationAsync(array{
- *     autoEnable?: array{ec2?: bool, ecr?: bool, lambda?: bool, lambdaCode?: bool, codeRepository?: bool, ...},
+ *     autoEnable?: array{ec2?: bool, ecr?: bool, lambda?: bool, lambdaCode?: bool, codeRepository?: bool, ami?: bool, ...},
  *     ...,
  * } $args = [])
  */

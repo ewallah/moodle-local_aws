@@ -42,8 +42,25 @@ use Aws\AwsClient;
  * @method \Aws\Result createConfigurationSet(array $args = [])
  * @phpstan-method \Aws\Result createConfigurationSet(array{
  *     ConfigurationSetName?: string,
- *     TrackingOptions?: array{CustomRedirectDomain?: string, HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY', ...},
- *     DeliveryOptions?: array{TlsPolicy?: 'OPTIONAL'|'REQUIRE', SendingPoolName?: string, MaxDeliverySeconds?: int, ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     DeliveryOptions?: array{
+ *         TlsPolicy?: 'OPTIONAL'|'REQUIRE',
+ *         SendingPoolName?: string,
+ *         MaxDeliverySeconds?: int,
+ *         SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
+ *         ...,
+ *     },
  *     ReputationOptions?: array{ReputationMetricsEnabled?: bool, LastFreshStart?: int|string|\DateTimeInterface, ...},
  *     SendingOptions?: array{SendingEnabled?: bool, ...},
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
@@ -65,8 +82,25 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise createConfigurationSetAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createConfigurationSetAsync(array{
  *     ConfigurationSetName?: string,
- *     TrackingOptions?: array{CustomRedirectDomain?: string, HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY', ...},
- *     DeliveryOptions?: array{TlsPolicy?: 'OPTIONAL'|'REQUIRE', SendingPoolName?: string, MaxDeliverySeconds?: int, ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     DeliveryOptions?: array{
+ *         TlsPolicy?: 'OPTIONAL'|'REQUIRE',
+ *         SendingPoolName?: string,
+ *         MaxDeliverySeconds?: int,
+ *         SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
+ *         ...,
+ *     },
  *     ReputationOptions?: array{ReputationMetricsEnabled?: bool, LastFreshStart?: int|string|\DateTimeInterface, ...},
  *     SendingOptions?: array{SendingEnabled?: bool, ...},
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
@@ -699,6 +733,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result putAccountDedicatedIpWarmupAttributes(array{AutoWarmupEnabled?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putAccountDedicatedIpWarmupAttributesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise putAccountDedicatedIpWarmupAttributesAsync(array{AutoWarmupEnabled?: bool, ...} $args = [])
+ * @method \Aws\Result putAccountDeliveryAttributes(array $args = [])
+ * @phpstan-method \Aws\Result putAccountDeliveryAttributes(array{SharedPoolDeliveryMode?: 'GLOBAL'|'REGIONAL', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise putAccountDeliveryAttributesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putAccountDeliveryAttributesAsync(array{SharedPoolDeliveryMode?: 'GLOBAL'|'REGIONAL', ...} $args = [])
  * @method \Aws\Result putAccountDetails(array $args = [])
  * @phpstan-method \Aws\Result putAccountDetails(array{
  *     MailType?: 'MARKETING'|'TRANSACTIONAL',
@@ -775,6 +813,7 @@ use Aws\AwsClient;
  *     TlsPolicy?: 'OPTIONAL'|'REQUIRE',
  *     SendingPoolName?: string,
  *     MaxDeliverySeconds?: int,
+ *     SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise putConfigurationSetDeliveryOptionsAsync(array $args = [])
@@ -783,6 +822,7 @@ use Aws\AwsClient;
  *     TlsPolicy?: 'OPTIONAL'|'REQUIRE',
  *     SendingPoolName?: string,
  *     MaxDeliverySeconds?: int,
+ *     SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
  *     ...,
  * } $args = [])
  * @method \Aws\Result putConfigurationSetReputationOptions(array $args = [])
@@ -1111,12 +1151,36 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateConfigurationSet(array{
  *     ConfigurationSetName?: string,
  *     MessageSecurityOptions?: array{SigningScheme?: array{DefaultScheme?: array, SmimeScheme?: array, ...}, ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateConfigurationSetAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateConfigurationSetAsync(array{
  *     ConfigurationSetName?: string,
  *     MessageSecurityOptions?: array{SigningScheme?: array{DefaultScheme?: array, SmimeScheme?: array, ...}, ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateConfigurationSetEventDestination(array $args = [])

@@ -37,7 +37,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listAssessments(array{
  *     Catalog?: string,
  *     FrameworkId?: string,
- *     AssessmentTargetFilter?: array{EntityId?: string, ChangeSetId?: string, ...},
+ *     AssessmentTargetFilter?: array{EntityId?: string, ChangeSetId?: string, EntityIds?: list<string>, ...},
  *     FrameworkFilters?: array{
  *         AMISecurityFilters?: array{DeliveryOptionId?: string, ...},
  *         ContainerSecurityFilters?: array{DeliveryOptionId?: string, ...},
@@ -51,7 +51,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listAssessmentsAsync(array{
  *     Catalog?: string,
  *     FrameworkId?: string,
- *     AssessmentTargetFilter?: array{EntityId?: string, ChangeSetId?: string, ...},
+ *     AssessmentTargetFilter?: array{EntityId?: string, ChangeSetId?: string, EntityIds?: list<string>, ...},
  *     FrameworkFilters?: array{
  *         AMISecurityFilters?: array{DeliveryOptionId?: string, ...},
  *         ContainerSecurityFilters?: array{DeliveryOptionId?: string, ...},
@@ -97,6 +97,7 @@ use Aws\AwsClient;
  *             Name?: array,
  *             ProductId?: array,
  *             ResaleAuthorizationId?: array,
+ *             SubsidiaryAuthorizationId?: array,
  *             ReleaseDate?: array,
  *             AvailabilityEndDate?: array,
  *             BuyerAccounts?: array,
@@ -140,6 +141,18 @@ use Aws\AwsClient;
  *             LastModifiedDate?: array,
  *             ...,
  *         },
+ *         ExpressPrivateOfferConfigurationFilters?: array{EntityId?: array, ProductId?: array, State?: array, ...},
+ *         SubsidiaryAuthorizationFilters?: array{
+ *             EntityId?: array,
+ *             Status?: array,
+ *             ResourceId?: array,
+ *             ResourceName?: array,
+ *             Name?: array,
+ *             SubsidiaryAccountId?: array,
+ *             CreatedDate?: array,
+ *             LastModifiedDate?: array,
+ *             ...,
+ *         },
  *         ...,
  *     },
  *     EntityTypeSort?: array{
@@ -159,7 +172,7 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         OfferSort?: array{
- *             SortBy?: 'AvailabilityEndDate'|'BuyerAccounts'|'CreatedBySource'|'EntityId'|'LastModifiedDate'|'Name'|'OfferSetId'|'ProductId'|'ReleaseDate'|'ResaleAuthorizationId'|'State'|'TargetAgreementId'|'TargetAgreementIntent'|'Targeting',
+ *             SortBy?: 'AvailabilityEndDate'|'BuyerAccounts'|'CreatedBySource'|'EntityId'|'LastModifiedDate'|'Name'|'OfferSetId'|'ProductId'|'ReleaseDate'|'ResaleAuthorizationId'|'State'|'SubsidiaryAuthorizationId'|'TargetAgreementId'|'TargetAgreementIntent'|'Targeting',
  *             SortOrder?: 'ASCENDING'|'DESCENDING',
  *             ...,
  *         },
@@ -180,6 +193,12 @@ use Aws\AwsClient;
  *         },
  *         OfferSetSort?: array{
  *             SortBy?: 'EntityId'|'LastModifiedDate'|'Name'|'ReleaseDate'|'SolutionId'|'State',
+ *             SortOrder?: 'ASCENDING'|'DESCENDING',
+ *             ...,
+ *         },
+ *         ExpressPrivateOfferConfigurationSort?: array{SortBy?: 'EntityId'|'LastModifiedDate'|'ProductId'|'State', SortOrder?: 'ASCENDING'|'DESCENDING', ...},
+ *         SubsidiaryAuthorizationSort?: array{
+ *             SortBy?: 'CreatedDate'|'EntityId'|'LastModifiedDate'|'ResourceId'|'Status'|'SubsidiaryAccountId',
  *             SortOrder?: 'ASCENDING'|'DESCENDING',
  *             ...,
  *         },
@@ -205,6 +224,7 @@ use Aws\AwsClient;
  *             Name?: array,
  *             ProductId?: array,
  *             ResaleAuthorizationId?: array,
+ *             SubsidiaryAuthorizationId?: array,
  *             ReleaseDate?: array,
  *             AvailabilityEndDate?: array,
  *             BuyerAccounts?: array,
@@ -248,6 +268,18 @@ use Aws\AwsClient;
  *             LastModifiedDate?: array,
  *             ...,
  *         },
+ *         ExpressPrivateOfferConfigurationFilters?: array{EntityId?: array, ProductId?: array, State?: array, ...},
+ *         SubsidiaryAuthorizationFilters?: array{
+ *             EntityId?: array,
+ *             Status?: array,
+ *             ResourceId?: array,
+ *             ResourceName?: array,
+ *             Name?: array,
+ *             SubsidiaryAccountId?: array,
+ *             CreatedDate?: array,
+ *             LastModifiedDate?: array,
+ *             ...,
+ *         },
  *         ...,
  *     },
  *     EntityTypeSort?: array{
@@ -267,7 +299,7 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         OfferSort?: array{
- *             SortBy?: 'AvailabilityEndDate'|'BuyerAccounts'|'CreatedBySource'|'EntityId'|'LastModifiedDate'|'Name'|'OfferSetId'|'ProductId'|'ReleaseDate'|'ResaleAuthorizationId'|'State'|'TargetAgreementId'|'TargetAgreementIntent'|'Targeting',
+ *             SortBy?: 'AvailabilityEndDate'|'BuyerAccounts'|'CreatedBySource'|'EntityId'|'LastModifiedDate'|'Name'|'OfferSetId'|'ProductId'|'ReleaseDate'|'ResaleAuthorizationId'|'State'|'SubsidiaryAuthorizationId'|'TargetAgreementId'|'TargetAgreementIntent'|'Targeting',
  *             SortOrder?: 'ASCENDING'|'DESCENDING',
  *             ...,
  *         },
@@ -291,6 +323,12 @@ use Aws\AwsClient;
  *             SortOrder?: 'ASCENDING'|'DESCENDING',
  *             ...,
  *         },
+ *         ExpressPrivateOfferConfigurationSort?: array{SortBy?: 'EntityId'|'LastModifiedDate'|'ProductId'|'State', SortOrder?: 'ASCENDING'|'DESCENDING', ...},
+ *         SubsidiaryAuthorizationSort?: array{
+ *             SortBy?: 'CreatedDate'|'EntityId'|'LastModifiedDate'|'ResourceId'|'Status'|'SubsidiaryAccountId',
+ *             SortOrder?: 'ASCENDING'|'DESCENDING',
+ *             ...,
+ *         },
  *         ...,
  *     },
  *     ...,
@@ -303,6 +341,26 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result putResourcePolicy(array{ResourceArn?: string, Policy?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putResourcePolicyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise putResourcePolicyAsync(array{ResourceArn?: string, Policy?: string, ...} $args = [])
+ * @method \Aws\Result startAssessment(array $args = [])
+ * @phpstan-method \Aws\Result startAssessment(array{
+ *     Catalog?: string,
+ *     ClientToken?: string,
+ *     FrameworkId?: string,
+ *     EntityId?: string,
+ *     Controls?: list<array{ControlId?: string, Input?: array, ...}>,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise startAssessmentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startAssessmentAsync(array{
+ *     Catalog?: string,
+ *     ClientToken?: string,
+ *     FrameworkId?: string,
+ *     EntityId?: string,
+ *     Controls?: list<array{ControlId?: string, Input?: array, ...}>,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result startChangeSet(array $args = [])
  * @phpstan-method \Aws\Result startChangeSet(array{
  *     Catalog?: string,

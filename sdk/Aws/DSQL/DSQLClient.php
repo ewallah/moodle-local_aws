@@ -13,6 +13,9 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     multiRegionProperties?: array{witnessRegion?: string, clusters?: list<string>, ...},
  *     policy?: string,
+ *     recoveryPeriodInDays?: int,
+ *     source?: array{pointInTime?: array{sourceClusterIdentifier?: string, target?: array, ...}, ...},
+ *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
  *     bypassPolicyLockoutSafetyCheck?: bool,
  *     ...,
  * } $args = [])
@@ -24,6 +27,9 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     multiRegionProperties?: array{witnessRegion?: string, clusters?: list<string>, ...},
  *     policy?: string,
+ *     recoveryPeriodInDays?: int,
+ *     source?: array{pointInTime?: array{sourceClusterIdentifier?: string, target?: array, ...}, ...},
+ *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
  *     bypassPolicyLockoutSafetyCheck?: bool,
  *     ...,
  * } $args = [])
@@ -60,9 +66,9 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise deleteStreamAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteStreamAsync(array{clusterIdentifier?: string, streamIdentifier?: string, clientToken?: string, ...} $args = [])
  * @method \Aws\Result getCluster(array $args = [])
- * @phpstan-method \Aws\Result getCluster(array{identifier?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result getCluster(array{identifier?: string, includeDeleted?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getClusterAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise getClusterAsync(array{identifier?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getClusterAsync(array{identifier?: string, includeDeleted?: bool, ...} $args = [])
  * @method \Aws\Result getClusterPolicy(array $args = [])
  * @phpstan-method \Aws\Result getClusterPolicy(array{identifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getClusterPolicyAsync(array $args = [])
@@ -76,9 +82,9 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise getVpcEndpointServiceNameAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getVpcEndpointServiceNameAsync(array{identifier?: string, ...} $args = [])
  * @method \Aws\Result listClusters(array $args = [])
- * @phpstan-method \Aws\Result listClusters(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result listClusters(array{maxResults?: int, nextToken?: string, includeDeleted?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listClustersAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise listClustersAsync(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listClustersAsync(array{maxResults?: int, nextToken?: string, includeDeleted?: bool, ...} $args = [])
  * @method \Aws\Result listStreams(array $args = [])
  * @phpstan-method \Aws\Result listStreams(array{clusterIdentifier?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listStreamsAsync(array $args = [])
@@ -120,6 +126,8 @@ use Aws\AwsClient;
  *     kmsEncryptionKey?: string,
  *     clientToken?: string,
  *     multiRegionProperties?: array{witnessRegion?: string, clusters?: list<string>, ...},
+ *     recoveryPeriodInDays?: int,
+ *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateClusterAsync(array $args = [])
@@ -129,6 +137,8 @@ use Aws\AwsClient;
  *     kmsEncryptionKey?: string,
  *     clientToken?: string,
  *     multiRegionProperties?: array{witnessRegion?: string, clusters?: list<string>, ...},
+ *     recoveryPeriodInDays?: int,
+ *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
  *     ...,
  * } $args = [])
  */
