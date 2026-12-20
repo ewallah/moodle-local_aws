@@ -1,5 +1,95 @@
 # CHANGELOG
 
+## 3.415.3 - 2026-12-18
+
+* `Aws\` - Removes `LookoutEquipment` client, which is no longer in service.
+* `Aws\` - Removes `Proton` client, which is no longer in service.
+* `Aws\CloudFormation` - AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
+* `Aws\CODA` - This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead.
+* `Aws\SageMaker` - Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.
+* `Aws\Polly` - Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only.
+
+## 3.415.2 - 2026-12-17
+
+* `Aws\CloudWatchLogs` - Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints.
+* `Aws\SSOAdmin` - AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance.
+* `Aws\DevOpsAgent` - AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged.
+* `Aws\GameLift` - Amazon GameLift Servers now adds support for server SDK 5 and managed container fleets in the Amazon Web Services China Regions.
+* `Aws\ConnectCases` - This release lets you use names in place of IDs for fields, templates, layouts, and case rules, and reference IDs in place of case IDs. CreateCase and UpdateCase now accept top-level title, status, and customerId, GetCase can return all fields, and SLAs can have up to 50 target values.
+* `Aws\Continuum` - Minor model reformatting, no functional change
+* `Aws\Invoicing` - Add Jaggaer as an AWS-supported 3rd party procurement portal.
+* `Aws\CloudFront` - CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.
+* `Aws\DSQL` - Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster.
+* `Aws\CodeDeploy` - Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.
+* `Aws\IAMToolbox` - AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter.
+* `Aws\IAM` - Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.
+
+## 3.415.1 - 2026-12-16
+
+* `Aws\Credentials` - CredentialProvider::memoize() no longer triggers a PHP 8.6 deprecation warning for the GuzzleHttp\Promise\Is class.
+* `Aws\CloudWatchLogs` - Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints
+* `Aws\Deadline` - AWS Deadline Cloud now tracks worker compute costs that accrue outside of job sessions, including worker startup, shutdown, and idle time between sessions. Customer can see idle worker costs shown separately from in-session costs in Usage Explorer.
+* `Aws\CleanRooms` - This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU).
+* `Aws\SageMaker` - Adds numeric performance targets to SageMaker AI recommendation jobs. In CreateAIRecommendationJob, set a target for latency, throughput or cost per million tokens and cap accelerators per instance type. Each recommendation reports whether it meets the target, its estimated cost and routing.
+* `Aws\Billing` - Adds ServiceQuotaExceededException to TagResource, returned when a resource has too many tags. Updates the ListBillingViewSegments documentation to list the supported billing view types.
+* `Aws\ACM` - AWS Certificate Manager now supports the Automatic Certificate Management Environment (ACME) protocol in the AWS China (Beijing) and AWS China (Ningxia) Regions.
+* `Aws\BedrockAgentCoreControl` - You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value.
+* `Aws\PaymentCryptographyData` - Adds a stored PIN block comparison method to VerifyPinData, which verifies a PIN by comparing the incoming encrypted PIN block with a stored encrypted PIN block. Supports ISO Format 0, 3, and 4 PIN blocks, including mixed formats.
+* `Aws\Route53` - Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region.
+* `Aws\SESv2` - Adds the GetHealth, GetRecommendation, UpdateRecommendation, ListRecommendationEvents and CreateDnsSetupUrl APIs, adds contact attribute schemas to the CreateContactList and UpdateContactList APIs, and adds contact attribute filters to the ListContacts API.
+* `Aws\EC2` - Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it.
+* `Aws\ECS` - Managed Instances now lets you configure the volume type, IOPS, and throughput of the Amazon EBS data volume on each instance. Match storage performance to your containerized workloads, speeding up I-O-intensive apps while avoiding paying for performance you don't need.
+* `Aws\CodeBuild` - Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
+* `Aws\Lambda` - AWS Lambda durable functions now supports stopping durable executions in bulk. The new StopDurableExecutionsByFunction API starts a background job that you can track with GetDurableExecutionJob and ListDurableExecutionJobs and cancel with CancelDurableExecutionJob.
+
+## 3.415.0 - 2026-12-15
+
+* `Aws\Retry` - Adaptive retry's rate limiter now measures elapsed time with a monotonic clock (`hrtime`), so a system clock set back no longer stalls requests or drops the sending rate.
+* `Aws\S3` - MultipartCopy now forwards the per-part checksum returned by UploadPartCopy to CompleteMultipartUpload when ChecksumAlgorithm is set. The checksum is read from CopyPartResult, where UploadPartCopy nests it, instead of from a non-existent UploadPartCopyResult member that left every part's checksum null.
+* `Aws\S3` - `StreamWrapper::rename()` now refuses to rename an object onto itself instead of copying it and then deleting the only copy.
+* `Aws\Connect` - This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.
+* `Aws\PinpointSMSVoiceV2` - Added the PartiallyApproved value to RegistrationVersionStatus, which indicates that some, but not all, carriers approved the registration. Added the Archived value to RegistrationStatus, which is used to mark a registration which has not had any activity for a long period of time.
+* `Aws\MarketplaceAgreement` - Support for PrincipalPurchaseAgreement type and Commitment term
+* `Aws\BedrockAgentCoreControl` - Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires.
+* `Aws\BedrockAgentCore` - Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway.
+* `Aws\MarketplaceDiscovery` - Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models.
+* `Aws\CODA` - Introducing AWS IAM CODA, a multi-account access service that lets service providers operate across customer accounts and AWS Organizations through customer-approved delegations.
+* `Aws\SecurityHub` - This release adds the UpdateSecurityHubV2 operation to change a Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations.
+* `Aws\ObservabilityAdmin` - Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.
+* `Aws\RDS` - Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key.
+* `Aws\Glue` - Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+* `Aws\SsmSap` - Deprecated the AppRegistryArn field in the GetApplication request and in the Application object. Use ApplicationId or ApplicationArn in requests, and Id or Arn in responses.
+* `Aws\SageMaker` - Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.
+* `Aws\AppStream` - Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+* `Aws\DevOpsAgent` - Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source.
+* `Aws\MarketplaceCatalog` - This release enhances the ListEntities API to support EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy filters for the Principal Offer entity type.
+* `Aws\CODAAccess` - Introducing AWS IAM CODA Access, which gives service providers scoped, short-term access to the customer accounts delegated to them, with CloudTrail audit visibility.
+
+## 3.414.0 - 2026-12-14
+
+* `Aws\Credentials` - Added a refresh lifecycle to CredentialProvider::memoize() for STS, web identity, SSO, Login, ECS, IMDS and Cognito credentials. A failed refresh now keeps the cached credentials and retries after a backoff, and non-recoverable errors are raised immediately by memoize(). CredentialProvider::memoize(CredentialProvider::instanceProfile()) now uses this backoff instead of extending expired IMDS credentials. Credential source clients now use a 2-second connect timeout and a 30-second request timeout.
+* `Aws\InspectorScan` - Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+* `Aws\Continuum` - Adds support for Continuum for penetration testing in the Continuum SDK
+* `Aws\ObservabilityAdmin` - Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+* `Aws\Omics` - Amazon HealthOmics adds support for task level VPC Configurations
+* `Aws\PaymentCryptographyData` - Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.
+* `Aws\ivschat` - Documentation update release for AWS service
+* `Aws\Resiliencehubv2` - Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+* `Aws\S3` - Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+* `Aws\VPCLattice` - Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+* `Aws\Deadline` - Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.
+* `Aws\EKS` - Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+* `Aws\KinesisAnalyticsV2` - Documentation update release for AWS service
+* `Aws\DSQL` - Update the documentation of the point-in-time recover feature.
+* `Aws\SageMaker` - Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+* `Aws\Detective` - Documentation update release for AWS service
+* `Aws\CostExplorer` - Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+* `Aws\PaymentCryptography` - Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.
+* `Aws\LicenseManager` - Documentation update release for AWS service
+* `Aws\Route53` - Add paginator for ListHostedZonesByVPC API
+* `Aws\NetworkFirewall` - Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+* `Aws\LicenseManagerLinuxSubscriptions` - Documentation update release for AWS service
+
 ## 3.413.2 - 2026-12-10
 
 * `Aws\SocialMessaging` - AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username.
